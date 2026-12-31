@@ -8,7 +8,7 @@
 
 ## Steps
 1. Tipper: the model stands (`model/tipper.py`). Next: export with bones, colliders and detail levels, surfaces, addon, tests in the game
-2. Decontamination truck: the model of the equipment stands (`model/decon.py`). The export as one load for the bed of the KAT1's 7 t works (`model/export_decon.py`), not baked yet. Next: bake and surfaces, lettering of the panel, addon, tests in the game
+2. Decontamination truck: the model of the equipment stands (`model/decon.py`). The export as one load for the bed of the KAT1's 7 t is baked and has its surfaces (`model/export_decon.py`, `bake_surface.py`, `make_surfaces.py`). Next: lettering of the panel, addon, tests in the game
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
