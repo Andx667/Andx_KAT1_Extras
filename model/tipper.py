@@ -136,6 +136,15 @@ for s, n in ((-1, 'L'), (1, 'R')):
     boxes(f'Lamp_Shelf_{n}', [((s * .82, s * 1.19), (-3.84, -3.77), (1.283, 1.295))], DARK); studs(f'Flap_Marker_{n}', [((s * 1.19, -3.83, .82), (s, 0, 0))], .034, .012, ORANGE, 16)
 box('Plate_Rear', (-1.145, -.865), (-3.846, -3.836), (.885, 1.085), DARK, 0); point('P_plate', (-1.005, -3.847, .985)); part('truck', k)
 
+# ==== switch box of the bed on the dashboard, right of the driver. No photo shows one: a guess
+k = names(); SX, SY, SZ = (-.105, .035), (3.448, 3.535), (1.922, 2.026); PANEL = have.setdefault('Panel', bpy.data.materials.get('Panel') or mat('Panel', (.05, .05, .05)))
+box('In_Tip_Box', SX, SY, SZ, BLACK, .005); box('In_Tip_Face', (SX[0] + .006, SX[1] - .006), (SY[0] - .003, SY[0] + .001), (SZ[0] + .006, SZ[1] - .006), PANEL, .001)
+for i, x in enumerate((-.080, -.035, .010)):      # to the left, to the rear, to the right
+    small(lathe(f'In_Tip_Collar_{i}', [(.010, -.010), (.010, 0)], (x, SY[0] - .002, 1.953), CHROME, 16, 'y'), .1); small(tube(f'In_Tip_Lever_{i}', [(x, SY[0] - .006, 1.953), (x, SY[0] - .032, 1.947)], .0042, CHROME), .1)
+    boxes(f'In_Tip_Label_{i}', [((x - .016, x + .016), (SY[0] - .004, SY[0] - .002), (1.973, 1.981))], WH, .05)
+small(lathe('In_Tip_Lamp', [(.004, -.012), (.009, -.008), (.009, 0)], (-.035, SY[0] - .002, 2.003), RD, 16, 'y'), .1); part('truck', k)
+point('P_switch', (-.035, SY[0] - .02, 1.975))
+
 for n, p in (('P_tip_rear', PIVOT_REAR), ('P_tip_left', (-PIVOT_SIDE[0], -2.1, PIVOT_SIDE[2])), ('P_tip_right', (PIVOT_SIDE[0], -2.1, PIVOT_SIDE[2])), ('P_hinge_l', (-BX - .006, -2.2, 1.640)), ('P_hinge_r', (BX + .006, -2.2, 1.640)), ('P_gate_top', (0, BR + .020, 2.255)), ('P_cylinder', (0, CY, 1.03))): point(n, p)
 for o in col.objects:
     if 'part' not in o: o['part'] = 'truck'

@@ -1,6 +1,6 @@
 """Take the pictures of the running game: previews for the Game Master, pictures for guide and Workshop page.
 Before: Workbench with this addon, no other one, a World Editor window as wide as possible, world worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [decon]      without names: all. After previews: tools/build_addon.py and import .edds"""
+Run: python model/game_pictures.py [previews] [decon] [tipper]      without names: all. After previews: tools/build_addon.py and import .edds"""
 import math
 import re
 import sys
@@ -94,8 +94,25 @@ def decon_open():
     truck("KAT1_7t_decon"); t("user", "0.9 0 -6", 1); act("'Take down canvas"); act("'Open side board"); t("user", "-14 0 -25", 4)
 
 
+def tip(way, seconds=17):
+    """a driver sits down, starts the engine and tips the bed; goes away afterwards"""
+    truck("KAT1_7t_tipper"); t("user", "-14 0 -25", 1); t("crew", "0", 2); t("drive", "1 0 0 1", 2)
+    line = next(x for x in t("actions").splitlines() if f"to the {way}'" in x)
+    t("act", line.split()[0], seconds)
+
+
+def tipper():
+    DOCS.mkdir(parents=True, exist_ok=True)
+    truck("KAT1_7t_tipper")
+    shot("tipper", "9.4 3.2 8.4 0 1.4 -0.2 36", 1600, 1000).save(DOCS / "tipper.jpg", quality=88)
+    for way, cam in (("rear", "8.8 2.6 -8.4 0 2.1 -1.2 44"), ("left", "-8.0 2.6 -7.4 0 1.8 -1.2 44"), ("right", "8.0 2.6 -7.4 0 1.8 -1.2 44")):
+        tip(way); shot("tipper-" + way, cam, 1600, 1000).save(DOCS / f"tipper-{way}.jpg", quality=88)
+
+
 def previews():
     folder = wb.ROOT / "UI/Textures/EditorPreviews/KAT1_Extras"; folder.mkdir(parents=True, exist_ok=True)
+    truck("KAT1_7t_tipper")
+    shot("KAT1_7t_tipper", "8.6 3.6 6.6 0 1.45 -0.1 38", 800, 600).save(folder / "KAT1_7t_tipper.tif", compression="tiff_lzw")
     decon_open()
     shot("KAT1_7t_decon", "8.6 3.6 6.6 0 1.45 -0.55 40", 800, 600).save(folder / "KAT1_7t_decon.tif", compression="tiff_lzw")
 
@@ -109,7 +126,7 @@ def decon():
     shot("decon", "9.4 3.2 8.4 0 1.4 -0.4 38", 1600, 1000).save(DOCS / "decon.jpg", quality=88)
 
 
-ALL = (previews, decon)
+ALL = (previews, decon, tipper)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

@@ -7,7 +7,7 @@
 - The 10 t with crane goes into the KAT1 mod, not here (Andx, 2026-12-31)
 
 ## Steps
-1. Tipper: the model stands (`model/tipper.py`). Export next: the cab, with its detail levels, both UV sets and materials (`@Front`, `@Cab`, pictures), comes from `../kat1_dev/model/export/kat1_export_7t.blend`, so its textures stay in the KAT1 mod. Frame, stowage box and bed get a sheet of their own. Bed, boards, rear board, cylinder stages and prop are parts of their own on bones, with colliders that move along. Then prefab from `KAT1_7t_Base`, controls on the dashboard, tests in the game
+1. Tipper: in the game, tips to the rear and to both sides. Next: a look at it on rough ground and with several players
 2. Decontamination truck: in the game as decoration. Next: lettering of the panel, server test
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
@@ -29,11 +29,13 @@
 - Against the KAT1's 7 t flatbed: other bed and subframe, spare wheel upright behind the cab on the right (020, 090), stowage box across behind the cab (120, 140, 141)
 - **Can come from the KAT1 mod:** cab, engine bay, chassis, wheels, lamps, winch, MG3 on the roof (112, 115), covers
 
-**Controls:** on the dashboard, for the driver (Andx: at the side only if the real one has a panel there). None of the 102 detail photos shows one: the box on the right holds the fire extinguisher (082, 135), beside it are jerrycans, holders and the air dryer (070, 106), on the left the ladder and the silencer (068, 116, 145). No photo shows the dashboard of a tipper, so its switches are a guess.
+**Controls:** on the dashboard, for the driver (Andx: at the side only if the real one has a panel there). None of the 102 detail photos shows one: the box on the right holds the fire extinguisher (082, 135), beside it are jerrycans, holders and the air dryer (070, 106), on the left the ladder and the silencer (068, 116, 145). No photo shows the dashboard of a tipper, so its switches are a guess: a small box with three levers and a lamp on the ledge below the grab bar.
 
-**In the game:** tipping to the rear and to both sides, only while standing; state on the server. No load of its own.
+**In the game:** the driver tips to the rear (50 degrees in 15 s) or to a side (40 degrees in 12 s) with the engine running and the truck standing, stops the bed anywhere and lowers it, also with the engine off. A side board goes down before its side is tipped and closes again if it was shut. The rear board swings out by its own weight. Faster than 3 m/s (11 km/h) the bed comes down by itself. Side boards also open by hand while the bed rests. No load of its own.
 
-**To be found out:** what happens to soldiers and loose objects on the bed when it tips, centre of mass while the bed is up, colliders of a bed that turns about three axes.
+Soldiers standing on the bed are lifted with it, stay upright and do not slide: tipped to the rear one ended on the stowage box, tipped to a side one stayed on the bed.
+
+**Tested in the Workbench:** all three directions, stop, lowering, refused without engine, boards that open and close by themselves, colliders that move with the bed, the bed coming down while driving, lamps, plate, wreck. To the right also on a slope of Arland. **On a server with one client:** 408 bones and switches agree, 85 m driven with a coupled MiV 85. **Not tested:** saving and loading, rough ground, several players.
 
 ## Decontamination truck 7 t with HEP 70
 "Dekontaminationsausstattung HEP, verlastbar auf LKW 7to gl": equipment for a main decontamination site (HEP, Haupt-Entstrahlungs-, Entseuchungs-, Entwesungs- und Entgiftungsplatz), carried on the 7 t flatbed. In use since the 1980s, also for fire fighting and as water transport; six went to Ukraine in 2022. Its successor TEP 90 stands on an Iveco Trakker, not on a KAT1.
@@ -54,7 +56,7 @@
 ## Estimates
 **Tipper, measured** with the cameras of photos 017, 012, 005 and 006, solved from wheels and cab of the KAT1 (3 to 5 pixels off, about 3 cm): length and height of the bed, boards, their hinges, stowage box, silencer, mudflaps, guard plate over the front board.
 
-**Tipper, estimated:** the frame ends at y -3.66, 0.95 m before that of the 7 t flatbed (from the coupling and the mudflaps). Pivot to the rear at y -3.70, z 1.33 (from 020 and 035, whose cameras are 8 pixels off; the place agrees with 067), pivots to the sides at x 0.86 of the same height. Cylinder at y -1.95 with three moving stages of 0.5 m: their number follows from the 50 degrees, photos show two of them. Parts below the stowage box, position of the prop rod, thickness of sheets.
+**Tipper, estimated:** the frame ends at y -3.66, 0.95 m before that of the 7 t flatbed (from the coupling and the mudflaps). Pivot to the rear at y -3.70, z 1.33 (from 020 and 035, whose cameras are 8 pixels off; the place agrees with 067), pivots to the sides at x 0.86 of the same height. Cylinder at y -1.95 with three moving stages of 0.5 m: their number follows from the 50 degrees, photos show two of them. Parts below the stowage box, position of the prop rod, thickness of sheets. Switch box on the dashboard, times of tipping (the data give none), the board that opens and closes by itself (easier for the player; on the real truck the crew does it), the place of the tactical sign on the right mudflap. Mass 11,900 kg empty, the centre of mass does not move with the bed.
 
 **Differs from the data:** to the sides the bed tips 40 degrees instead of 50. With more its edge would meet tyres and fire extinguisher of the model; `tipper_contacts.py` finds nothing touching up to 50 degrees to the rear and 40 to the sides.
 

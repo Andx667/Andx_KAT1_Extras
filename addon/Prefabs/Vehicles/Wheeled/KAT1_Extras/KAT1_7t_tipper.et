@@ -1,0 +1,349 @@
+Vehicle : "{E3502CDD22A69363}Prefabs/Vehicles/Wheeled/KAT1/KAT1_7t_Base.et" {
+ ID "AFDA8C91916C0ED7"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "KAT1 7 t (tipper)"
+    m_Image "{52F9CC6E06A70B58}UI/Textures/EditorPreviews/KAT1_Extras/KAT1_7t_tipper.edds"
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 220
+     }
+    }
+   }
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 11900
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Cargo {
+     Prefab ""
+    }
+   }
+  }
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{7ED1FC61494B98B9}Assets/Vehicles/Wheeled/KAT1_Extras/TIP_Body.xob"
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot Passenger_m01 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "['door_r01', 'passenger_m_idle']" "['passenger_m_idle']"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "['door_r01_int']"
+      }
+     }
+     JumpOutAction SCR_JumpOutAction "{5D0B1D46E1FC958A}" {
+      ParentContextList {
+       "['door_r01_int']"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "['passenger_m_idle']"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+       "['passenger_m_idle']"
+      }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+       "['door_r01', 'passenger_m_idle']"
+      }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{48BDCDDF083E525A}" {
+      PivotID "passenger_m_idle"
+     }
+     SeatType 4
+     DoorInfoList {
+      1
+     }
+     UIInfo SCR_ActionUIInfo "{4342FEDB1FBED1BB}" {
+      Name "Passenger, middle"
+     }
+     BaseCoverage 0.3
+     ContextName "passenger_m_idle"
+     m_DefaultOccupantData SCR_DefaultOccupantData "{C0FF400995A19306}" {
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
+     }
+    }
+   }
+  }
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   LightSlots {
+    SCR_LightSlot "{AC534B5E7979FDF1}" {
+     LightPositionInfo EntitySlotInfo "{94AA39ECF6F685EE}" {
+      Offset -0.942 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{512D6CD30A85BB5B}" {
+     LightPositionInfo EntitySlotInfo "{F95A3BC4CBD90F3F}" {
+      Offset -0.942 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{B58AF9FFF2803BC8}" {
+     LightPositionInfo EntitySlotInfo "{F31775A85AB69E23}" {
+      Offset -1.11 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{7DC2463301C06EE1}" {
+     LightPositionInfo EntitySlotInfo "{E9C41CEEA65241A0}" {
+      Offset 0.942 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{8D48EF0A2E0DE8CF}" {
+     LightPositionInfo EntitySlotInfo "{0F58493D52D8672C}" {
+      Offset 0.942 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{B0EE2EBB019D1CCC}" {
+     LightPositionInfo EntitySlotInfo "{ABFC7E0CBE00AE68}" {
+      Offset 1.11 1.36 -3.86
+     }
+    }
+    SCR_LightSlot "{78A09F6D9827770C}" {
+     LightPositionInfo EntitySlotInfo "{62D93B1CDA051AC1}" {
+      Offset -0.27 0.819 -3.708
+     }
+    }
+   }
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot Light_Rear_L {
+     Prefab "{5452ED92DBACBF8B}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Rear_L.et"
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_R {
+     Prefab "{6AD61AD880D6B2F6}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Rear_R.et"
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RL {
+     Prefab "{943598C9F9F535AD}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Indicator_RL.et"
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RR {
+     Prefab "{662F915E52B5FF06}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Indicator_RR.et"
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Convoy {
+     Prefab "{725516859F258292}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Convoy.et"
+    }
+   }
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{DA2EA523AA0702FE}" {
+      m_sWreckModel "{8A999D0ABDFD3869}Assets/Vehicles/Wheeled/KAT1_Extras/TIP_Wreck.xob"
+     }
+    }
+   }
+  }
+  CarProcAnimComponent "{A201E6A6F82F2CDA}" {
+   Parameters {
+    ProcAnimParams "{E90C6F6429427D7B}" {
+     ResourceName "{008A45B30CF41BC3}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Tip_Rear.pap"
+     BoneNames {
+      "v_tip_rear"
+     }
+    }
+    ProcAnimParams "{766EC361DF6AF871}" {
+     ResourceName "{AFA93C246BDBCCD8}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Tip_Left.pap"
+     BoneNames {
+      "v_tip_left"
+     }
+    }
+    ProcAnimParams "{B7708AE7E52C3BC3}" {
+     ResourceName "{78DDE0300BA6360A}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Tip_Right.pap"
+     BoneNames {
+      "v_bed"
+     }
+    }
+    ProcAnimParams "{2E426FFF845EA2BC}" {
+     ResourceName "{250E5682954FC240}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Gate.pap"
+     BoneNames {
+      "v_gate"
+     }
+    }
+    ProcAnimParams "{E62E937501AAAB77}" {
+     ResourceName "{E4F2A6DEB3EDE4CE}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Hang_L.pap"
+     BoneNames {
+      "v_side_hang_l"
+     }
+    }
+    ProcAnimParams "{7E399F3CEF7B55BE}" {
+     ResourceName "{66916FD2D36A22E9}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Hang_R.pap"
+     BoneNames {
+      "v_side_hang_r"
+     }
+    }
+    ProcAnimParams "{6EA4B2C5AE28313C}" {
+     ResourceName "{4447EDFAD924C8C5}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Side_L.pap"
+     BoneNames {
+      "v_side_l"
+     }
+    }
+    ProcAnimParams "{A32C3825CF325ECB}" {
+     ResourceName "{A2E083292D8F49A7}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Side_R.pap"
+     BoneNames {
+      "v_side_r"
+     }
+    }
+    ProcAnimParams "{C1A587A2E9106A33}" {
+     ResourceName "{74288571F514C9BD}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylTurn_Rear.pap"
+     BoneNames {
+      "v_cyl_rear"
+     }
+    }
+    ProcAnimParams "{5F200ADB5377F111}" {
+     ResourceName "{EF97BE520FBFCCC6}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylTurn_Left.pap"
+     BoneNames {
+      "v_cyl_left"
+     }
+    }
+    ProcAnimParams "{E05E741C91D2574C}" {
+     ResourceName "{F05C32BCBDA88915}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylTurn_Right.pap"
+     BoneNames {
+      "v_cyl"
+     }
+    }
+    ProcAnimParams "{7A3E8525235B3D3C}" {
+     ResourceName "{A8E272FBF8A6E53F}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylStroke_1.pap"
+     BoneNames {
+      "v_cyl_1"
+     }
+    }
+    ProcAnimParams "{BA7F5DBD20DC653E}" {
+     ResourceName "{545630D45B3C2594}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylStroke_2.pap"
+     BoneNames {
+      "v_cyl_2"
+     }
+    }
+    ProcAnimParams "{4A3BE44E6C601EAC}" {
+     ResourceName "{5C6C081D92BFD582}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_CylStroke_3.pap"
+     BoneNames {
+      "v_cyl_3"
+     }
+    }
+   }
+  }
+  Andx_CoreWinchComponent "{82D4533ED121894B}" {
+   m_vRearEnd 0.56 1.17 -3.86
+  }
+  Andx_CoreHitchComponent "{92D7D9FE02162CC1}" {
+   m_vPosition 0 1.08 -3.93
+  }
+  Andx_KAT1ExtrasTipperComponent "{14402A8BBD186B84}" {
+   m_aTurnRear {
+    0 0.0428 0.0883 0.1352 0.1829 0.2312 0.2798 0.3287 0.3777 0.4269 0.4762
+   }
+   m_aStrokeRear {
+    0 0.1015 0.2021 0.3017 0.4001 0.4971 0.5926 0.6863 0.7779 0.8675 0.9549
+   }
+   m_aTurnSide {
+    0 0.0416 0.0848 0.1292 0.1744 0.2203 0.2668 0.3137 0.3609 0.4085 0.4562
+   }
+   m_aStrokeSide {
+    0 0.0398 0.0792 0.1181 0.1564 0.1941 0.2312 0.2676 0.3033 0.3381 0.3722
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{7C266B014AF6E3F7}" {
+     Position PointInfo "{9ED8C7819069FA09}" {
+      Offset 0.56 0.17 -3.86
+     }
+    }
+    UserActionContext "{1720FCD50F756156}" {
+     Position PointInfo "{160713DDDA692788}" {
+      Offset -1.005 -0.015 -3.862
+     }
+    }
+    UserActionContext "{36FAC42EF3AFC1ED}" {
+     ContextName "tip_switch"
+     Position PointInfo "{3FBF7E19E71CC1EF}" {
+      PivotID "v_body"
+      Offset -0.035 0.975 3.378
+     }
+     Radius 0.1
+     Omnidirectional 1
+    }
+    UserActionContext "{18561587308DDB88}" {
+     ContextName "tip_side_l"
+     Position PointInfo "{B8AD794F863ED415}" {
+      PivotID "v_side_l"
+      Offset 0 0.25 0.5
+     }
+     Radius 0.8
+     Omnidirectional 1
+    }
+    UserActionContext "{0083F5AF9BCF471C}" {
+     ContextName "tip_side_r"
+     Position PointInfo "{FD364F56AFE6BE9B}" {
+      PivotID "v_side_r"
+      Offset 0 0.25 0.5
+     }
+     Radius 0.8
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    Andx_KAT1SignalAction "{01BD7E126E73813B}" {
+     ParentContextList {
+      "none"
+     }
+    }
+    Andx_KAT1ExtrasTipAction "{C552C55137702FF7}" {
+     ParentContextList {
+      "tip_switch"
+     }
+     m_eSwitch REAR
+    }
+    Andx_KAT1ExtrasTipAction "{6FFC9485B1FCF86B}" {
+     ParentContextList {
+      "tip_switch"
+     }
+     m_eSwitch LEFT
+    }
+    Andx_KAT1ExtrasTipAction "{BDF34052E14C04FC}" {
+     ParentContextList {
+      "tip_switch"
+     }
+     m_eSwitch RIGHT
+    }
+    Andx_KAT1ExtrasTipAction "{66B5D850907B1075}" {
+     ParentContextList {
+      "tip_switch"
+     }
+     m_eSwitch LOWER
+    }
+    Andx_KAT1ExtrasTipAction "{8D7F5DEDAD86B09B}" {
+     ParentContextList {
+      "tip_switch"
+     }
+     m_eSwitch STOP
+    }
+    Andx_KAT1ExtrasBoardAction "{8DD51C2A6B26C144}" {
+     ParentContextList {
+      "tip_side_l"
+     }
+     m_sSignalName "KAT1Extras_Side_L"
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+    }
+    Andx_KAT1ExtrasBoardAction "{9D7E1BE6C70451B5}" {
+     ParentContextList {
+      "tip_side_r"
+     }
+     m_sSignalName "KAT1Extras_Side_R"
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+    }
+   }
+  }
+ }
+}

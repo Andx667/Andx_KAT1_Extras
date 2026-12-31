@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E4F2A6DEB3EDE4CE}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Hang_L.pap"
+ Configurations {
+  ProcAnimProjectResourceClass PC {
+  }
+  ProcAnimProjectResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimProjectResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimProjectResourceClass PS4 : PC {
+  }
+  ProcAnimProjectResourceClass PS5 : PC {
+  }
+  ProcAnimProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

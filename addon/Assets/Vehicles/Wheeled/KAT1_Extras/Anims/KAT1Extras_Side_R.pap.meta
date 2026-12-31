@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A2E083292D8F49A7}Assets/Vehicles/Wheeled/KAT1_Extras/Anims/KAT1Extras_Side_R.pap"
+ Configurations {
+  ProcAnimProjectResourceClass PC {
+  }
+  ProcAnimProjectResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimProjectResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimProjectResourceClass PS4 : PC {
+  }
+  ProcAnimProjectResourceClass PS5 : PC {
+  }
+  ProcAnimProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

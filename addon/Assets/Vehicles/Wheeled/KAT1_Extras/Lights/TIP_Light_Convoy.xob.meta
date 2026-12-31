@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{B59DF9FEFB49C834}Assets/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_Light_Convoy.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "TIP_Light_Convoy.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{023D2FF98E95A7D5}" {
+     SourceMaterial "Glow_Convoy"
+     AssignedMaterial "{4372870CD7584363}Assets/Vehicles/Wheeled/KAT1/Lights/Data/Glow_Convoy.emat"
+    }
+    MaterialAssignClass "{76BEDC2DCDD06186}" {
+     SourceMaterial "Glow_Cross"
+     AssignedMaterial "{1116A1CC68C1E15B}Assets/Vehicles/Wheeled/KAT1/Lights/Data/Glow_Cross.emat"
+    }
+   }
+   Common TXOCommonClass "{7051C26FA0C76648}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{3137F6DFA3E3EA7F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{A6AF9157AA248260}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{2433E155960051DC}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6F71EC79CD628870}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

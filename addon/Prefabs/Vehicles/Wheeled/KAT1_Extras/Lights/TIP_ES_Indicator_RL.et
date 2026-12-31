@@ -1,0 +1,8 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "943598C9F9F535AD"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{BB0B35E8E2ABAFAC}Assets/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_Light_Indicator_RL.xob"
+  }
+ }
+}

@@ -1,4 +1,6 @@
 """Paint of the vehicles in metres, a class for every one: SHEET (metres), AREA (place of each view on it), ORIGIN, VIEW (shapes of the camouflage). After the module of the same name in Andx Trailers"""
+import importlib.util, os, sys
+KAT1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kat1_dev', 'model', 'camo_pattern.py')      # only read
 
 
 class HEP:
@@ -7,6 +9,16 @@ class HEP:
 
     @staticmethod
     def view(c, n): return 'P'
+
+
+class TIP:
+    """tipper: the camouflage of the KAT1, on its own texture, so that cab and bed go together. Box and bed of the tipper lie where the bed of the 5 t lies, for which it was traced"""
+    @staticmethod
+    def of(c, n, camouflaged):
+        """-> function from a point to its place on the KAT1's sheet"""
+        spec = importlib.util.spec_from_file_location('kat1_camo', KAT1); K = sys.modules.get('kat1_camo')
+        if not K: K = sys.modules['kat1_camo'] = importlib.util.module_from_spec(spec); spec.loader.exec_module(K)
+        return K.place(K.view(c, n) if camouflaged else 'P', n)
 
 
 def place_on(S, v, n):
@@ -19,4 +31,4 @@ def place_on(S, v, n):
     return lambda p: ((a[0] + clamp(p[i] - o[0], a[2])) / S.SHEET, (a[1] + clamp(p[j] - o[1], a[3])) / S.SHEET)
 
 
-OF = {'HEP': HEP}
+OF = {'HEP': HEP, 'TIP': TIP, 'TIPBed': TIP}

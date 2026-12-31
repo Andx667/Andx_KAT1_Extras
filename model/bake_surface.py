@@ -1,5 +1,5 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. Taken over from Andx Trailers.
-Sheets: decontamination equipment (HEP). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Sheets: decontamination equipment (HEP), chassis (TIP) and bed (TIPBed) of the tipper, whose cab keeps the sheets of the KAT1. Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
 Run after the export: blender -b export/hep_export.blend -P bake_surface.py -- hep   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
@@ -12,10 +12,10 @@ say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
 SHEETS = [s for q, _ in manifest.GROUPS.values() for s in q]; LODS = {}; GROUP = manifest.asked(sys.argv)
 if GROUP: SHEETS = manifest.sheets_of(GROUP, SHEETS)
 for o in O:
-    m = re.match(r'((?:HEP)_(?!Light|\w*Wreck)\w+)_LOD(\d)$', o.name)
+    m = re.match(r'((?:HEP|TIP)_(?!Light|\w*Wreck)\w+)_LOD(\d)$', o.name)
     if o.type == 'MESH' and m and (not GROUP or manifest.group_of(m[1]) == GROUP): LODS.setdefault(m[1], {})[int(m[2])] = o
 BASE = {n: d[0] for n, d in LODS.items()}; LIFT = manifest.read()['lift']
-PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_', 'Radio', 'Stencil')      # not on the sheets
+PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_', 'Radio', 'Stencil', 'Load_Class')      # not on the sheets
 for o in bpy.context.view_layer.objects: o.hide_set(False); o.select_set(False)
 
 
@@ -36,7 +36,7 @@ rng = np.random.default_rng(1); D = rng.normal(size=(24, 3)); D /= np.linalg.nor
 
 def seen(me):
     v, lv, no, sh = geometry(me); near = np.where(geometry(me, '_Cab')[3], .15, np.where(geometry(me, '_Room')[3] | geometry(me, '_Bat')[3] | geometry(me, '_Post')[3], .4, 4)); c = v[lv].mean(1); tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in t) for t in lv[sh]]); vis = np.ones(len(lv), bool)
-    for i in np.nonzero(sh)[0]:
+    for i in np.nonzero(np.any([geometry(me, '_' + s)[3] for s in SHEETS], 0))[0]:
         n = Vector(no[i]); p = Vector(c[i]) + n * .003
         vis[i] = any(tree.ray_cast(p, d if d.dot(n) > 0 else -d, float(near[i]))[0] is None for d in D)
     return vis

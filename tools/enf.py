@@ -13,7 +13,7 @@ A = "Assets/Vehicles/Wheeled/KAT1_Extras"
 P = "Prefabs/Vehicles/Wheeled/KAT1_Extras"
 PLATFORMS = ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")
 CORE = "Prefabs/Vehicles/Core/"
-MATERIAL = {}      # material of the model: path of its .emat
+MATERIAL = {}      # material of the model: path of its .emat, or a whole reference to one of another mod
 written = set()
 nl = "\n"
 
@@ -84,7 +84,7 @@ def model(name, folder=""):
     t = [f'SourceFile "{name}.fbx"', "MergeMeshes 0"] + (["ExportSkinning 1"] if m["bones"] else ["ExportSceneHierarchy 1"]) + ["MaterialAssigns {"]
     for mat in m["materials"]:
         target = MATERIAL[mat]
-        t += [f' MaterialAssignClass "{{{guid(path + mat)}}}" {{', f'  SourceMaterial "{mat}"', f"  AssignedMaterial {ref(target)}", " }"]
+        t += [f' MaterialAssignClass "{{{guid(path + mat)}}}" {{', f'  SourceMaterial "{mat}"', f"  AssignedMaterial {target if target[0] == chr(34) else ref(target)}", " }"]
     t += ["}"]
     if m["colliders"]:
         t += ["GeometryParams {"]

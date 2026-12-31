@@ -74,7 +74,7 @@ def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None, of=None, as_=Non
     for u in ('UVMap', 'UV_Metres'): me.uv_layers.new(name=u)
     u, w = (me.uv_layers[q].data for q in ('UVMap', 'UV_Metres')); sw = me.attributes.new('swatch', 'INT', 'FACE').data; used = [m.name.partition('@') for m in me.materials]; back = inv.inverted(); new = []; final = []
     for p in me.polygons:
-        i, j = ((1, 2), (0, 2), (0, 1))[max(range(3), key=lambda q: abs(p.normal[q]))]; m, _, s = used[p.material_index]; at = [me.vertices[c].co for c in p.vertices]; painted = m in ('Paint', 'Plain'); c0 = back @ p.center; pat = CP.OF.get(s, CP.HEP); f = CP.place_on(pat, pat.view(c0, p.normal) if m == 'Paint' else 'P', p.normal)
+        i, j = ((1, 2), (0, 2), (0, 1))[max(range(3), key=lambda q: abs(p.normal[q]))]; m, _, s = used[p.material_index]; at = [me.vertices[c].co for c in p.vertices]; painted = m in ('Paint', 'Plain'); c0 = back @ p.center; pat = CP.OF.get(s, CP.HEP); f = pat.of(c0, p.normal, m == 'Paint') if hasattr(pat, 'of') else CP.place_on(pat, pat.view(c0, p.normal) if m == 'Paint' else 'P', p.normal)
         if not (painted or PICTURE.match(m) or m in SWATCH): raise SystemExit(f'{name}: material {m} has no swatch')
         sw[p.index].value = PAINT if painted else SWATCH.index(m) if m in SWATCH else 0; z = only or (m if PICTURE.match(m) else ('Paint_' if painted else 'Parts_') + s)
         if z not in final: final.append(z)
