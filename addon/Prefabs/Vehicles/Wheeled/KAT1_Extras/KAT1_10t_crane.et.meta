@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EC1A4C4350BEF5BC}Prefabs/Vehicles/Wheeled/KAT1_Extras/KAT1_10t_crane.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

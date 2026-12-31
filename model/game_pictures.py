@@ -1,6 +1,6 @@
 """Take the pictures of the running game: previews for the Game Master, pictures for guide and Workshop page.
 Before: Workbench with this addon, no other one, a World Editor window as wide as possible, world worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [decon] [tipper] [workshop]      without names: all. After previews: tools/build_addon.py and import .edds"""
+Run: python model/game_pictures.py [previews] [decon] [tipper] [crane] [workshop]      without names: all. After previews: tools/build_addon.py and import .edds"""
 import math
 import re
 import sys
@@ -113,6 +113,8 @@ def previews():
     folder = wb.ROOT / "UI/Textures/EditorPreviews/KAT1_Extras"; folder.mkdir(parents=True, exist_ok=True)
     truck("KAT1_7t_tipper")
     shot("KAT1_7t_tipper", "8.6 3.6 6.6 0 1.45 -0.1 38", 800, 600).save(folder / "KAT1_7t_tipper.tif", compression="tiff_lzw")
+    truck("KAT1_10t_crane")
+    shot("KAT1_10t_crane", "-8.6 4.2 7.2 0 1.5 -1.3 44", 800, 600).save(folder / "KAT1_10t_crane.tif", compression="tiff_lzw")
     decon_open()
     shot("KAT1_7t_decon", "8.6 3.6 6.6 0 1.45 -0.55 40", 800, 600).save(folder / "KAT1_7t_decon.tif", compression="tiff_lzw")
 
@@ -124,6 +126,17 @@ def decon():
         shot(n, c, 1600, 1000).save(DOCS / f"{n}.jpg", quality=88)
     truck("KAT1_7t_decon")
     shot("decon", "9.4 3.2 8.4 0 1.4 -0.4 38", 1600, 1000).save(DOCS / "decon.jpg", quality=88)
+
+
+def crane():
+    """folded crane: whole truck, from above, close by with the left boards down, outriggers"""
+    DOCS.mkdir(parents=True, exist_ok=True)
+    truck("KAT1_10t_crane")
+    for n, c in (("crane", "-9.6 3.8 8.0 0 1.4 -0.9 33"), ("crane-above", "-4.6 5.4 -7.4 -0.2 1.9 -2.6 40"), ("crane-outrigger", "-4.2 1.0 -3.6 -1.0 1.0 -2.1 36")):
+        shot(n, c, 1600, 1000).save(DOCS / f"{n}.jpg", quality=88)
+    t("user", "-2.4 0 -2.8", 1); act("'Open side board"); t("user", "-14 0 -25", 3)      # boards open only for somebody beside them
+    for n, c in (("crane-near", "-3.6 3.1 -4.4 -0.5 2.35 -2.7 46"),):
+        shot(n, c, 1600, 1000).save(DOCS / f"{n}.jpg", quality=88)
 
 
 def workshop():
@@ -138,7 +151,14 @@ def workshop():
     truck("KAT1_7t_decon"); page("decon", "9.4 3.2 8.4 0 1.4 -0.4 38")
 
 
-ALL = (previews, decon, tipper, workshop)
+def crane_shop():
+    """the two pictures of the crane truck for the Workshop, after those of tipper and decontamination truck"""
+    shop = wb.ROOT.parent / "workshop"; truck("KAT1_10t_crane")
+    for n, c in (("08_crane", "-9.6 3.8 8.0 0 1.4 -0.9 33"), ("09_crane_above", "-4.6 5.4 -7.4 -0.2 1.9 -2.6 44")):
+        shot(n, c, 1920, 1080).save(shop / f"{n}.jpg", quality=88)
+
+
+ALL = (previews, decon, tipper, crane, workshop, crane_shop)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

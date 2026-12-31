@@ -64,7 +64,7 @@ def sheets(names, paint, suffix="", grain="KAT1Extras_Paint_NMO"):
 
 
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("KAT1Extras_Wreck_BCR"), NMOMap=tex("KAT1Extras_Paint_NMO"))
-sheets(["HEP"], "KAT1Extras_Paint_Green_BCR")
+sheets(["HEP", "CRN"], "KAT1Extras_Paint_Green_BCR")
 sheets(["TIP", "TIPBed"], kat1("Assets/Vehicles/Wheeled/KAT1/Data/KAT1_Paint_Flecktarn_BCR.edds"), grain=kat1("Assets/Vehicles/Wheeled/KAT1/Data/KAT1_Paint_NMO.edds"))      # camouflage of the KAT1, as on the cab
 for _file in ("KAT1_7t_Body", *(f"Lights/KAT1_7t_Light_{n}" for n in ("Rear_L", "Indicator_RL", "Convoy"))):      # the cab and the lamps keep the materials they have there
     for _name, _target in re.findall(r'SourceMaterial "([^"]+)"\s+AssignedMaterial ("[^"]+")', (KAT1 / f"Assets/Vehicles/Wheeled/KAT1/{_file}.xob.meta").read_text(encoding="utf-8")):
@@ -134,6 +134,36 @@ EntitySlotInfo Load {{
  DisablePhysicsInteraction 1
  Prefab {ref(HEP_LOAD)}
 }}''')      # mass: gross weight from its data, tanks full
+
+# ---------------------------------------------------------------- crane truck: the 10 t of the KAT1 mod with the loading crane, folded. Its bones carry the joints, no controls yet: axes and limits stand in the manifest under "crane"
+CRN_LOAD = prefab("CRN_Load", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("crnmesh")} {{
+   Object {ref(model("CRN_Load"))}
+  }}
+  Hierarchy {I("crnhierarchy")} {{
+  }}
+  RigidBody {I("crnbody")} {{
+   ModelGeometry 1
+   Static 0
+  }}
+  Andx_CorePartComponent {I("crnpart")} {{
+   m_sWreckModel {ref(model("CRN_Load_Wreck"))}
+  }}
+ }}
+}}''')
+IN_THE_WAY = ("05", "07")      # stacks of supplies of the 10 t where column and boom are
+CRANE = truck("KAT1_10t_crane", "KAT1 10 t (loading crane)", "KAT1_10t", 15400, 320, f'''EntitySlotInfo Load {{
+ PivotID "v_root"
+ MergePhysics 1
+ DisablePhysicsInteraction 1
+ Prefab {ref(CRN_LOAD)}
+}}
+{nl.join(f'EntitySlotInfo SupplyStorage_{n} {{{nl} Prefab ""{nl}}}' for n in IN_THE_WAY)}
+EntitySlotInfo SupplyStorage_09 {{
+ Offset -0.55 1.58 -5.57
+}}''')      # mass: empty weight from the data; the boom ends above the last row, so its left stack stands further back
 
 # ---------------------------------------------------------------- tipper: cab, drive and seats of the KAT1, body of its own
 TIP = MAN["tipper"]
@@ -272,7 +302,7 @@ ActionsManagerComponent "{{C97BE5489221AE18}}" {{
                  *(tip_action("side" + s, f'm_sSignalName "KAT1Extras_Side_{s}"{nl}m_sTextOn "Open side board"{nl}m_sTextOff "Close side board"', "tip_side_" + s.lower(), "Andx_KAT1ExtrasBoardAction") for s in "LR")]), 2)}
  }}
 }}''')      # the tailgate action of the 7 t goes to a place that does not exist. Mass: empty weight from the data
-VEHICLES = [DECON, TIPPER]
+VEHICLES = [DECON, TIPPER, CRANE]
 
 # ---------------------------------------------------------------- lists of the game: Game Master and vehicle depots
 REG = "Configs/Editor/PlaceableEntities/KAT1Extras_Vehicles.conf"

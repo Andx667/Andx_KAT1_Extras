@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "9F6E5F2FED7C66F6"
+ components {
+  MeshObject "{E393C123D9F49A7D}" {
+   Object "{128EA368838CAE46}Assets/Vehicles/Wheeled/KAT1_Extras/CRN_Load.xob"
+  }
+  Hierarchy "{758710C745134BA4}" {
+  }
+  RigidBody "{51C0625A33EBFBE2}" {
+   ModelGeometry 1
+   Static 0
+  }
+  Andx_CorePartComponent "{BB1860235F48DD8F}" {
+   m_sWreckModel "{D9423FBF622E4C73}Assets/Vehicles/Wheeled/KAT1_Extras/CRN_Load_Wreck.xob"
+  }
+ }
+}

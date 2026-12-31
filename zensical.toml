@@ -11,7 +11,7 @@ nav = [
   { "Overview" = "index.md" },
   { "Tipper" = "tipper.md" },
   { "Decontamination truck" = "decon.md" },
-  { "For Game Masters and mission makers" = "missions.md" },
+  { "Crane truck" = "crane.md" },
   { "Known limits" = "known-limits.md" },
   { "Credits" = "credits.md" },
 ]

@@ -1,0 +1,38 @@
+Vehicle : "{09B66348A440690E}Prefabs/Vehicles/Wheeled/KAT1/KAT1_10t.et" {
+ ID "EC1A4C4350BEF5BC"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "KAT1 10 t (loading crane)"
+    m_Image "{1AC9A4C3EE190C57}UI/Textures/EditorPreviews/KAT1_Extras/KAT1_10t_crane.edds"
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 320
+     }
+    }
+   }
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 15400
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Load {
+     PivotID "v_root"
+     MergePhysics 1
+     DisablePhysicsInteraction 1
+     Prefab "{9F6E5F2FED7C66F6}Prefabs/Vehicles/Wheeled/KAT1_Extras/VehParts/CRN_Load.et"
+    }
+    EntitySlotInfo SupplyStorage_05 {
+     Prefab ""
+    }
+    EntitySlotInfo SupplyStorage_07 {
+     Prefab ""
+    }
+    EntitySlotInfo SupplyStorage_09 {
+     Offset -0.55 1.58 -5.57
+    }
+   }
+  }
+ }
+}

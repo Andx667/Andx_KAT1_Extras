@@ -6,8 +6,9 @@ Rare versions of the MAN KAT1 for Arma Reforger, by [Andx](https://github.com/An
 | --- | --- |
 | **Tipper 7 t** | Three-way tipper of the engineers, tips to the rear and to both sides from switches on the dashboard |
 | **Decontamination truck 7 t** | The flatbed truck with the decontamination equipment HEP 70, as decoration |
+| **Crane truck 10 t** | The 8x8 flatbed truck with a loading crane on its bed, folded, as decoration. Carries 2,000 supplies |
 
-**Status:** both vehicles are in the game and being tested. Not released.
+**Status:** all three vehicles are in the game and being tested. Not released.
 
 **Requires** Andx' KAT1 from version 2.0.0, the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and Andx Core.
 

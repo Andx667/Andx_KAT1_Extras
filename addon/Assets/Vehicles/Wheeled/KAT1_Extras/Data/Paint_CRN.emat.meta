@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{99DCECE7C215F5FB}Assets/Vehicles/Wheeled/KAT1_Extras/Data/Paint_CRN.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -5,11 +5,12 @@ This mod was made with major contributions from AI. See "Made with AI" below.
 TRUCKS
 - Tipper 7 t of the engineers: the bed tips to the rear, the left and the right. The driver works it from the dashboard, with the engine running and the truck standing, and can stop it at any height. Boards open and close with the bed. It carries no load
 - Decontamination truck 7 t with the equipment HEP 70: two water tanks, pumps, heater, mixer, hoses and a control panel. Take down the canvas and open the boards to see it. Only a model so far, it cleans nothing
+- Crane truck 10 t: the 8x8 flatbed with a loading crane and outriggers. Carries 2,000 supplies. The crane is folded and only a model so far, it lifts nothing
 
-Both are 6x6 trucks in Flecktarn with three seats, winch, blackout lights, live mirrors and a coupling for trailers, as on every KAT1.
+All are in Flecktarn with three seats, winch, blackout lights, live mirrors and a coupling for trailers, as on every KAT1.
 
 FOR GAME MASTERS AND MISSION MAKERS
-Both trucks are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/KAT1_Extras. Number plate, load class and tactical sign can be set for each truck.
+All trucks are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/KAT1_Extras. Number plate, load class and tactical sign can be set for each truck.
 Conflict: vehicle depots offer them when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 KNOWN LIMITS
