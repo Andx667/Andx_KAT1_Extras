@@ -4,11 +4,12 @@
 - An addon of its own (Andx) that depends on Andx' KAT1 and holds its niche vehicles, such as tipper and decontamination truck
 - Needs KAT1 2.0.0, the version with Andx Core. Before that is released nothing here can be published
 - The tipper carries no load, neither supplies nor sand or gravel: only the bed tips (Andx, 2026-12-31)
-- The 10 t with crane goes into the KAT1 mod, not here (Andx, 2026-12-31)
+- The 10 t with loading crane (type 464) comes here too, not into the KAT1 mod: in the game a crane is of very limited use (Andx, 2026-12-31)
 
 ## Steps
 1. Tipper: in the game, tips to the rear and to both sides. Next: a look at it on rough ground and with several players
 2. Decontamination truck: in the game as decoration, tested on a server
+3. 10 t with loading crane: not begun. First photos and data, then what the crane shall do
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
