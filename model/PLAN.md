@@ -7,7 +7,7 @@
 - The 10 t with crane goes into the KAT1 mod, not here (Andx, 2026-12-31)
 
 ## Steps
-1. Tipper: more photos than for any other version, clear moving parts
+1. Tipper: the model stands (`model/tipper.py`). Next: export with bones, colliders and detail levels, surfaces, addon, tests in the game
 2. Decontamination truck: flatbed of the KAT1 with a fixed load, first as a model
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
@@ -50,4 +50,10 @@
 **Ideas for the game:** boards and equipment first. A use: water tank and fire fighting; decontamination only if the game or a mod brings chemical agents, today it has nothing to clean.
 
 ## Estimates
-None used yet, nothing is built. The year range and number of the tipper come from one source each, the number of pumps differs between sources.
+**Tipper, measured** with the cameras of photos 017, 012, 005 and 006, solved from wheels and cab of the KAT1 (3 to 5 pixels off, about 3 cm): length and height of the bed, boards, their hinges, stowage box, silencer, mudflaps, guard plate over the front board.
+
+**Tipper, estimated:** the frame ends at y -3.66, 0.95 m before that of the 7 t flatbed (from the coupling and the mudflaps). Pivot to the rear at y -3.70, z 1.33 (from 020 and 035, whose cameras are 8 pixels off; the place agrees with 067), pivots to the sides at x 0.86 of the same height. Cylinder at y -1.95 with three moving stages of 0.5 m: their number follows from the 50 degrees, photos show two of them. Parts below the stowage box, position of the prop rod, thickness of sheets.
+
+**Differs from the data:** to the sides the bed tips 40 degrees instead of 50. With more its edge would meet tyres and fire extinguisher of the model; `tipper_contacts.py` finds nothing touching up to 50 degrees to the rear and 40 to the sides.
+
+The year range and number of the tipper come from one source each, the number of pumps differs between sources.

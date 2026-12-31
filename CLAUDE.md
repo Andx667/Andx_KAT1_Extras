@@ -21,4 +21,13 @@ Arma Reforger mod: rare versions of the KAT1, on the chassis and cab of Andx' KA
 7. Red Crystal on every public picture, never the red cross. No company logos: leave out the lettering of MAN, Meiller and Kärcher.
 
 ## State
-Only the base is there: project file, remote control for Workbench (port 5800), plan and sources. Build scripts, guide and Workshop texts follow with the first vehicle, after the pattern of `../Andx_Trailers`.
+Base (project file, remote control for Workbench on port 5800, plan, sources) and the model of the tipper. Export, addon, guide and Workshop texts follow, after the pattern of `../Andx_Trailers`.
+
+## Build
+1. `blender -b --factory-startup -P model/tipper.py`: the tipper, `tipper.blend`. Takes chassis and cab from `../kat1_dev/model/kat1_7t.blend`, which has to be built there first
+2. `blender -b model/tipper.blend -P model/tipper_contacts.py`: moving parts that touch something. Run it after every change to bed, frame or stowage box
+3. `blender -b model/tipper.blend -P model/tipper_pictures.py -- [names] [tip=50] [side=40]`: renders from the places of the photos and free ones
+
+## Lessons
+- Parts of the KAT1 are partly curves (ladder, mirror arms, pipes): take meshes and curves, or half of the small parts are missing.
+- Stages of a cylinder have to overlap at full stroke: the contact check shows it, stages that no longer touch have come apart.
