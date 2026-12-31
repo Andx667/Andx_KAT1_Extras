@@ -1,0 +1,3 @@
+1.0.0
+- Tipper 7 t: the bed tips to the rear, the left and the right, worked by the driver from the dashboard. Boards open and close with it
+- Decontamination truck 7 t: tanks, pumps, heater, hoses and control panel of the HEP 70 under the canvas, without a function so far

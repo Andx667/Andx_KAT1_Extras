@@ -1,6 +1,6 @@
 """Take the pictures of the running game: previews for the Game Master, pictures for guide and Workshop page.
 Before: Workbench with this addon, no other one, a World Editor window as wide as possible, world worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [decon] [tipper]      without names: all. After previews: tools/build_addon.py and import .edds"""
+Run: python model/game_pictures.py [previews] [decon] [tipper] [workshop]      without names: all. After previews: tools/build_addon.py and import .edds"""
 import math
 import re
 import sys
@@ -126,7 +126,19 @@ def decon():
     shot("decon", "9.4 3.2 8.4 0 1.4 -0.4 38", 1600, 1000).save(DOCS / "decon.jpg", quality=88)
 
 
-ALL = (previews, decon, tipper)
+def workshop():
+    """pictures of the Workshop page, 1920 x 1080"""
+    shop = wb.ROOT.parent / "workshop"; k = 0
+    def page(name, cam):
+        nonlocal k; k += 1; shot(name, cam, 1920, 1080).save(shop / f"{k:02}_{name}.jpg", quality=88)
+    tip("rear"); page("tipper_rear", "8.8 2.6 -8.4 0 2.1 -1.2 44"); shot("preview", "8.8 2.6 -8.4 0 2.1 -1.2 44", 1920, 1080).save(shop / "preview.jpg", quality=88)
+    tip("left"); page("tipper_left", "-8.0 2.6 -7.4 0 1.8 -1.2 44")
+    truck("KAT1_7t_tipper"); page("tipper", "9.4 3.2 8.4 0 1.4 -0.2 36")
+    decon_open(); page("decon_left", "-6.4 2.9 -5.2 0 1.8 -1.9 48"); page("decon_right", "6.4 2.9 -5.2 0 1.8 -1.9 48"); page("decon_panel", "-0.9 3.05 1.0 0 2.62 -0.95 40")
+    truck("KAT1_7t_decon"); page("decon", "9.4 3.2 8.4 0 1.4 -0.4 38")
+
+
+ALL = (previews, decon, tipper, workshop)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

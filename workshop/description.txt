@@ -1,0 +1,30 @@
+Rare versions of the KAT1, the high-mobility truck of the Bundeswehr. An addition to Andx' KAT1: that mod has the common trucks, this one the special ones.
+
+This mod was made with major contributions from AI. See "Made with AI" below.
+
+TRUCKS
+- Tipper 7 t of the engineers: the bed tips to the rear, the left and the right. The driver works it from the dashboard, with the engine running and the truck standing, and can stop it at any height. Boards open and close with the bed. It carries no load
+- Decontamination truck 7 t with the equipment HEP 70: two water tanks, pumps, heater, mixer, hoses and a control panel. Take down the canvas and open the boards to see it. Only a model so far, it cleans nothing
+
+Both are 6x6 trucks in Flecktarn with three seats, winch, blackout lights, live mirrors and a coupling for trailers, as on every KAT1.
+
+FOR GAME MASTERS AND MISSION MAKERS
+Both trucks are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/KAT1_Extras. Number plate, load class and tactical sign can be set for each truck.
+Conflict: vehicle depots offer them when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+
+KNOWN LIMITS
+- Early version. Tested on a local server with one player, not yet with several players
+
+REQUIRED MODS
+Andx KAT1 from version 2.0.0, Bundeswehr Mod (about 4 GB) and Andx Core.
+
+MADE WITH AI
+Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real trucks. Andx directed the work and made the decisions.
+
+THANKS TO THE BUNDESWEHR MOD
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the trucks their faction. This mod contains none of its files.
+
+CREDITS
+Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Sounds and effects come from Arma Reforger.
+
+Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, MAN, Meiller, Kärcher or the Bundeswehr.
