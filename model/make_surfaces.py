@@ -1,9 +1,9 @@
-"""Surfaces of the vehicles in this addon. After the script of the same name in Andx Trailers; needs numpy and Pillow. Usage: python model/make_surfaces.py [Green] [HEP] [Wreck]     (nothing named: all). HEP needs the baked maps of bake_surface.py, two can run side by side"""
+"""Surfaces of the vehicles in this addon. After the script of the same name in Andx Trailers; needs numpy and Pillow. Usage: python model/make_surfaces.py [Green] [HEP] [CRN] [Wreck]     (nothing named: all). HEP and CRN need the baked maps of bake_surface.py, two can run side by side"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'KAT1_Extras', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Green', 'HEP', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'KAT1_Extras', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Green', 'HEP', 'CRN', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 

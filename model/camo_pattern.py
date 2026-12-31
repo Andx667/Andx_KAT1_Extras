@@ -4,7 +4,7 @@ KAT1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kat
 
 
 class HEP:
-    """decontamination equipment: plain green"""
+    """decontamination equipment and loading crane: plain green"""
     SHEET = 5.0; AREA = {'P': (.05, .05, 4.9, 4.9)}; ORIGIN = {}; VIEW = {}
 
     @staticmethod
@@ -31,4 +31,4 @@ def place_on(S, v, n):
     return lambda p: ((a[0] + clamp(p[i] - o[0], a[2])) / S.SHEET, (a[1] + clamp(p[j] - o[1], a[3])) / S.SHEET)
 
 
-OF = {'HEP': HEP, 'TIP': TIP, 'TIPBed': TIP}
+OF = {'HEP': HEP, 'CRN': HEP, 'TIP': TIP, 'TIPBed': TIP}

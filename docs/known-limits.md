@@ -1,6 +1,6 @@
 # Known limits
 
-So far both trucks were tested in the Workbench and on a local server with one connected player.
+So far the trucks were tested in the Workbench and on a local server with one connected player.
 
 ## Not tested
 
@@ -16,3 +16,4 @@ So far both trucks were tested in the Workbench and on a local server with one c
 - **Tipper:** to the sides the bed goes up to 40 degrees, the real one to 50. With more it would touch the tyres of the model.
 - **Tipper:** no photo shows where the real truck has its switches. The box on the dashboard is a guess.
 - **Decontamination truck:** the equipment is only a model without a function. Some of the lettering on its control panel cannot be read on the photos and is guessed.
+- **Crane truck:** the crane is only a model without a function and stays folded. How the hook is stowed and how far the crane turns is a guess, no photo shows it.

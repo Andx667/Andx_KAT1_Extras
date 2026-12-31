@@ -9,7 +9,7 @@
 ## Steps
 1. Tipper: in the game, tips to the rear and to both sides. Next: a look at it on rough ground and with several players
 2. Decontamination truck: in the game as decoration, tested on a server
-3. 10 t with loading crane: not begun. First photos and data, then what the crane shall do
+3. 10 t with loading crane: model with all joints, folded, without function. Next: controls, see "Controls later" below, once Andx decides what the crane shall do
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
@@ -54,6 +54,29 @@ Soldiers standing on the bed are lifted with it, stay upright and do not slide: 
 
 **In the game:** the equipment is decoration only, without any function of its own. What it can do is decided later (Andx, 2026-12-31). Canvas, boards and seats are those of the 7 t.
 
+## 10 t with loading crane ("Lkw 10t mil gl mit Ladekran", type 464)
+8x8 with the Atlas AK 3006 BW 19 on the bed, right behind the first board on the left side, two outriggers below it. Loads and unloads itself and others.
+
+| | |
+| --- | --- |
+| Length / width / height | 10.12 / 2.50 / 3.00 m |
+| Bed inside | 7.11 x 2.38 m |
+| Empty / payload / gross | 15.4 / 10.0 / 25.4 t, MLC 25/15 |
+| Reach and load, from the plate on the boom | 1.92 m 3.0 t, 3.18 m 1.79 t, 4.46 m 1.235 t |
+| Rope winch | 1.2 t |
+| Crane alone | 1 t |
+
+- **From the KAT1 mod:** the whole truck, unchanged. The crane is a load of its own in a slot, with outriggers and foot plate rack
+- **In the game:** folded, decoration only (Andx, 2026-12-31). Supplies like the 10 t, without the two stacks where column and boom are: 2,000 instead of 2,500
+
+**Tested** (1 January 2027, Workbench): spawns folded, supplies in eight stacks clear of the crane, side boards, wreck, driving at 15,400 kg, no script errors. **On a server with one client:** 472 parts and switches agree, 70 m driven with a coupled MiV 85, side boards and tailgate work. Not tested: saving, several players.
+
+**Open from the server test**, six runs of the crane truck against five of the plain 10 t:
+- The trailer's eye is 12 mm off on the client half of the time, behind the plain 10 t 5 to 7. The worst jump was 51 to 313 mm, once above the limit of 300, against 17 to 152 mm. Cause unknown
+- After driving, the exhaust smoke is often there on the client and not on the server, with the plain 10 t as well: it belongs to the KAT1 mod and is only something to see
+
+**Controls later** (Andx wants a working crane to stay an easy option): `model/crane_pose.py` holds every joint with parent, axis, limits and folded value; pictures, contact check and export use it. In the game every part hangs on a bone turned with the part, so each joint is one movement about or along one axis: `v_slew` turns about z, `v_boom` and `v_seat` about x, `v_ext_1` and `v_ext_2` slide along y, `v_leg_l` and `v_leg_r` along z. The export compares bones and `pose()`. Limits from the folded crane stand in the manifest under `crane`. Still to do then: a component with the state on the server, cylinder (`v_barrel`, `v_rod`) and ropes (`v_rope`, `v_fall`, `v_hook`, stretched) set by the same sums as in `pose()`, colliders that move (the slot merges them with the truck now), actions or a seat.
+
 ## Estimates
 **Tipper, measured** with the cameras of photos 017, 012, 005 and 006, solved from wheels and cab of the KAT1 (3 to 5 pixels off, about 3 cm): length and height of the bed, boards, their hinges, stowage box, silencer, mudflaps, guard plate over the front board.
 
@@ -68,6 +91,14 @@ Soldiers standing on the bed are lifted with it, stay upright and do not slide: 
 **Tested** (31 December 2026, Workbench): fits under the canvas, shows with canvas and side boards down, wreck, driving at 16,780 kg (48 km/h after 11 s, the empty flatbed 55; leans at most 4.7 degrees in bends), no script errors. **On a server with one client:** 425 parts and switches agree, 76 m driven with a coupled MiV 85, canvas, boards and tailgate work. Not tested: saving, several players.
 
 **Control panel:** places from photos 026 and 055, laid flat; both agree to about 5 mm. Legible on them: Temperatur Tank 1, Befüllung, Tank 1, Zu, Auf, Achtung!, Abgang zur, C-Kupplung and the start of Fahrzeug. **Guessed:** Heizung, Fahrzeugpumpe, Mischanlage, zur Pumpe, Ein, Notaus, the switches on the control box. The small print cannot be read and is strokes of the same length, the diagram of the pipes is simplified.
+
+**Crane, measured** with the cameras of `_DSC5319`, `_DSC5327` and `_DSC0828`, solved from boards, posts and wheels of the KAT1 (up to 40 pixels off, 3 to 8 cm at the crane): place of the ring (0.65 m left of the middle), hinges, boom, winch, shroud, outriggers. The three agree on ring and hinges to 5 cm. Ways of the extensions from the reach plate, which fits the measured boom to 3 cm.
+
+**Crane, estimated:** highest angle of the boom (70 degrees) and range of turning (200 to each side), way of the outriggers, folding angle of the seat (117 degrees) and how far it looks past the boom (8 degrees), foot of the cylinder, everything hidden between the beams, number and way of the hoses, bearers under the bed. The boom rests at 21 degrees instead of the measured 24, or it would touch the bracket. The hook hangs in the eye of the bracket as in 055, there with a raised boom. No photo shows it folded. Its rope brushes the underside of the boom.
+
+**Differs from the photos:** the rack for the foot plates stands 5 cm further out, beside the cable winch of the KAT1. Atlas has no logo on it.
+
+**Crane, contacts:** `crane_contacts.py` finds nothing touching from the folded position up to 70 degrees, all the way round at 20 degrees, with the seat in four positions, except what is named above and a boom lowered onto the side boards.
 
 **Left out**, because it lies in one set of photos only: rolled hose, bags, green box, everything on the ground (Andx, for all vehicles).
 

@@ -1,7 +1,7 @@
 """export/manifest.json, shared by several exports and bakes that run side by side, and the groups of models they split into."""
 import contextlib, json, os, re, time
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'export', 'manifest.json')
-GROUPS = {'hep': (('HEP',), r'^HEP_'), 'tip': (('TIP', 'TIPBed'), r'^TIP_')}      # a group for every vehicle or load
+GROUPS = {'hep': (('HEP',), r'^HEP_'), 'tip': (('TIP', 'TIPBed'), r'^TIP_'), 'crn': (('CRN',), r'^CRN_')}      # a group for every vehicle or load
 
 
 def group_of(name): return next((g for g, (_, x) in GROUPS.items() if re.search(x, name)), 'rest')
