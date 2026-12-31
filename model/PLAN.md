@@ -7,7 +7,7 @@
 - The 10 t with crane goes into the KAT1 mod, not here (Andx, 2026-12-31)
 
 ## Steps
-1. Tipper: the model stands (`model/tipper.py`). Next: export with bones, colliders and detail levels, surfaces, addon, tests in the game
+1. Tipper: the model stands (`model/tipper.py`). Export next: the cab, with its detail levels, both UV sets and materials (`@Front`, `@Cab`, pictures), comes from `../kat1_dev/model/export/kat1_export_7t.blend`, so its textures stay in the KAT1 mod. Frame, stowage box and bed get a sheet of their own. Bed, boards, rear board, cylinder stages and prop are parts of their own on bones, with colliders that move along. Then prefab from `KAT1_7t_Base`, controls on the dashboard, tests in the game
 2. Decontamination truck: in the game as decoration. Next: lettering of the panel, server test
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
