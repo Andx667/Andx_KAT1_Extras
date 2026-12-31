@@ -28,6 +28,9 @@ Base (project file, remote control for Workbench on port 5800, plan, sources) an
 2. `blender -b model/tipper.blend -P model/tipper_contacts.py`: moving parts that touch something. Run it after every change to bed, frame or stowage box
 3. `blender -b model/tipper.blend -P model/tipper_pictures.py -- [names] [tip=50] [side=40]`: renders from the places of the photos and free ones
 4. `blender -b --factory-startup -P model/decon.py`: the decontamination equipment, `decon.blend`, with the 7 t around it for pictures only. `model/decon_pictures.py` renders it (cameras of the solved photos in `decon_cameras.txt`), `model/decon_fit.py` checks that it fits under the canvas and into the bed
+5. `blender -b --factory-startup model/decon.blend -P model/export_decon.py`: detail levels, colliders, burnt model, `export/hep_export.blend`
+6. `blender -b --factory-startup model/export/hep_export.blend -P model/bake_surface.py -- hep`: always after 5, close Workbench first
+7. `python model/make_surfaces.py [Green] [HEP] [Wreck]`: textures, needs numpy and Pillow; `HEP` after 6
 
 **Decontamination truck:** the truck is the 7 t of the KAT1 mod without a change, so the equipment is a load of its own on its bed. It has to stay clear of canvas, posts, boards and tailgate.
 
