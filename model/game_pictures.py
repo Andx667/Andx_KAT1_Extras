@@ -120,7 +120,7 @@ def previews():
 def decon():
     DOCS.mkdir(parents=True, exist_ok=True)
     decon_open()
-    for n, c in (("decon-right", "6.4 2.9 -5.2 0 1.8 -1.9 48"), ("decon-left", "-6.4 2.9 -5.2 0 1.8 -1.9 48")):
+    for n, c in (("decon-right", "6.4 2.9 -5.2 0 1.8 -1.9 48"), ("decon-left", "-6.4 2.9 -5.2 0 1.8 -1.9 48"), ("decon-panel", "-0.9 3.05 1.0 0 2.62 -0.95 40")):
         shot(n, c, 1600, 1000).save(DOCS / f"{n}.jpg", quality=88)
     truck("KAT1_7t_decon")
     shot("decon", "9.4 3.2 8.4 0 1.4 -0.4 38", 1600, 1000).save(DOCS / "decon.jpg", quality=88)

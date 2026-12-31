@@ -14,8 +14,8 @@ MatPBRMulti {
  BCR_4 "{B141E00CC94C086A}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_BCR.edds"
  NMO_4 "{89995B9E103B5AF4}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_NMO.edds"
  UVTransform_4 MatUVTransform "{98CCCBD9E9E43788}" {
-  TilingU 29.4
-  TilingV 29.4
+  TilingU 29.2
+  TilingV 29.2
  }
  Roughness_4 1.2
  Metalness_4 0
@@ -28,8 +28,8 @@ MatPBRMulti {
  DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
  DirtMaskMap "{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"
  DirtUVTransform MatUVTransform "{95488755BF9DDB61}" {
-  TilingU 10.29
-  TilingV 10.29
+  TilingU 10.22
+  TilingV 10.22
  }
  UVSrcMud "UV set 2"
  MudOpacity 0.25
@@ -40,7 +40,7 @@ MatPBRMulti {
  MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
  MudMaskMap "{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"
  MudUVTransform MatUVTransform "{F95C018570FE9C57}" {
-  TilingU 11.76
-  TilingV 11.76
+  TilingU 11.68
+  TilingV 11.68
  }
 }

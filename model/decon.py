@@ -105,13 +105,59 @@ many('Rack_Base', [block((x, x + .06), (y, y + .05), (F, 1.66)) for x in (.56, 1
 # ==== control panel across the bed, both tanks, facing the cab [026, 055, 063]
 PY, PX, PZ = -.955, .575, (2.200, 3.050); box('Panel', (-PX, PX), (PY - .020, PY), PZ, GREEN, .003); boxes('Panel_Rim', [((x, x + .012), (PY - .060, PY - .02), PZ) for x in (-PX, PX - .012)] + [((-PX, PX), (PY - .060, PY - .02), (z, z + .012)) for z in (PZ[0], PZ[1] - .012)], GREEN)
 many('Panel_Posts', [block(sgn(s, (.40, .45)), (PY - .075, PY - .025), (F, 2.45)) for s in (-1, 1)] + [block((-.60, .60), (PY - .07, PY - .03), (F, F + .05))], GREEN)
-LEV = [(-.43, 2.86, 1), (-.27, 2.90, 1), (-.09, 2.93, 1), (.09, 2.93, 1), (.27, 2.90, 1), (.43, 2.86, 1), (-.45, 2.44, 0), (-.28, 2.46, 0), (-.10, 2.48, 2), (.10, 2.48, 0), (.28, 2.46, 0), (.45, 2.44, 0)]
-many('Panel_Slots', [block((x - .006, x + .006), (PY - .001, PY + .0015), (z - (.36 if t == 1 else .16), z + .01), .0005) for x, z, t in LEV], BLACK, .3); many('Panel_Levers', [pipe([(x, PY - .01, z - .10), (x + .035, PY + .10, z - .03), (x + .05, PY + .16, z + .03)], .0065, 6) for x, z, t in LEV], DARK, .3)
-for c, m in ((0, KNOB), (2, SRED)): many(f'Panel_Knobs_{c}', [turned([(.004, -.021), (.016, -.014), (.021, 0), (.016, .014), (.004, .021)], (x + .053, PY + .172, z + .042), (.2, .5, .6), 12) for x, z, t in LEV if (t == 2) == (c == 2)], m, .25)
-for s in (-1, 1):
-    many(f'Panel_Gauge_{s}', [turned([(.050, 0), (.050, .016), (.044, .020)], (s * .505, PY, 2.965), Y, 24)], DARK, .2); mark(f'Panel_Dial_{s}', (s * .505, PY + .0205, 2.965), (-1, 0, 0), Z, .080, .080, LABEL, outline=[(math.cos(t), math.sin(t)) for t in (2 * math.pi * i / 20 for i in range(20))], size=.2)
-    many(f'Panel_Handle_{s}', [pipe([(s * .525, PY, 2.80), (s * .525, PY + .05, 2.78), (s * .525, PY + .05, 2.42), (s * .525, PY, 2.40)], .009, 8)], DARK, .3)
-prism('Panel_Box', [(PY, 2.235), (PY + .11, 2.255), (PY + .07, 2.40), (PY, 2.42)], 'x', -.12, .11, ALU, .006); many('Panel_Cables', [pipe([(x, PY + .05, 2.24), (x + .02, PY + .07, 2.12), (x + .10 * i, PY - .02, 1.95 - .05 * i), (x + .16 * i, PY - .12, 1.86)], .009, 6) for i, x in enumerate((-.08, -.03, .03, .08))], BLACK, .4)
+# places in millimetres from the upper left corner, as the crew sees it: 026 and 055 laid flat, both agree to about 5
+at = lambda u, v, d=0.: (PX - u / 1000, PY + d, PZ[1] - v / 1000)
+def bar(u0, u1, v0, v1, d=.0008): return block(sgn(1, (at(u1, 0)[0], at(u0, 0)[0])), (PY, PY + d), (at(0, v1)[2], at(0, v0)[2]))
+def stroke(u0, u1, v0, v1): return [at(u0, v0, .001), at(u0, v1, .001), at(u1, v1, .001), at(u1, v0, .001)]
+def line(*q, w=1.6): return [stroke(min(a, c) - w / 2, max(a, c) + w / 2, min(b, d) - w / 2, max(b, d) + w / 2) for (a, b), (c, d) in zip(q, q[1:])]
+def ring(u, v, r, w=1.6, n=14):
+    e = [(math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n)) for i in range(n + 1)]; k = lambda q, h: at(u + h * q[0], v + h * q[1], .001)
+    return [[k(p, r - w / 2), k(p, r + w / 2), k(q, r + w / 2), k(q, r - w / 2)] for p, q in zip(e, e[1:])]
+def printed(name, faces):
+    """flat strokes that look to the crew. As thin blocks they flickered in the game"""
+    v, f = [], []
+    for q in faces:
+        a, b, c = (V(k) for k in q[:3]); q = q if (b - a).cross(c - b).y > 0 else q[::-1]; f.append(tuple(range(len(v), len(v) + 4))); v += [tuple(k) for k in q]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(LABEL); o = bpy.data.objects.new(name, me); col.objects.link(o); o['size'] = .06      # not with mesh(): it turns single faces as it likes
+def text(name, t, u, v, h, m=LABEL):
+    """lettering of real faces, h: height of the capitals"""
+    f = bpy.data.curves.new(name, 'FONT'); f.body = t; f.size = h / .70; f.offset = h * .05; f.align_x = 'CENTER'; f.align_y = 'CENTER'; f.resolution_u = 1; q = bpy.data.objects.new(name + '_T', f); col.objects.link(q); bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(q); me.materials.clear(); me.materials.append(m); c = V(at(u, v, .0010))
+    for w in me.vertices: w.co = c - X * w.co.x + Z * w.co.y
+    o = bpy.data.objects.new(name, me); col.objects.link(o); o['size'] = .06; me.update()
+    if sum((k.normal * k.area for k in me.polygons), V((0, 0, 0))).dot(Y) < 0: me.flip_normals()
+
+
+# lever: place, slot from/to, colour of the knob, words above it
+LEV = [(285, 60, 345, 0, 'Befüllung', 'Tank 1'), (460, 60, 345, 0, 'Heizung', 'Tank 1'), (690, 66, 330, 0, 'Heizung', 'Tank 2'), (867, 66, 342, 0, 'Befüllung', 'Tank 2'),
+       (100, 502, 782, 0, 'Abgang zur', 'C-Kupplung'), (326, 505, 780, 0, 'Abgang zur', 'Fahrzeugpumpe'), (581, 505, 779, 0, 'Abgang zur', 'Fahrzeugpumpe'), (825, 505, 777, 2, 'Abgang zur', 'Mischanlage'), (1055, 502, 779, 0, 'Abgang', 'zur Pumpe')]
+many('Panel_Slots', [bar(u - 6, u + 6, a, b, .0015) for u, a, b, *_ in LEV], BLACK, .3); many('Panel_Levers', [pipe([at(u, a + 45, -.01), at(u, a - 10, .10), at(u, a - 45, .165)], .0065, 6) for u, a, *_ in LEV], DARK, .3)
+for c, m in ((0, KNOB), (2, SRED)): many(f'Panel_Knobs_{c}', [turned([(.004, -.021), (.016, -.014), (.021, 0), (.016, .014), (.004, .021)], at(u, a - 56, .182), (0, .85, .5), 12) for u, a, b, k, *_ in LEV if k == c], m, .25)
+for i, (u, a, b, k, t0, t1) in enumerate(LEV):
+    for j, (t, v) in enumerate(((t0, a - 50), (t1, a - 33), ('Zu', a - 16), ('Auf', b + 28))): text(f'Panel_Print_{i}{j}', t, u, v, .0095)
+for i, (u, v) in enumerate(((113, 126), (1024, 112))):
+    x, _, z = at(u, v); many(f'Panel_Gauge_{i}', [turned([(.036, 0), (.036, .014), (.031, .017)], (x, PY, z), Y, 24)], DARK, .2); mark(f'Panel_Dial_{i}', (x, PY + .0175, z), (-1, 0, 0), Z, .060, .060, LABEL, outline=[(math.cos(t), math.sin(t)) for t in (2 * math.pi * i / 20 for i in range(20))], size=.2)
+    many(f'Panel_Needle_{i}', [block((x - .0010, x + .0010), (PY + .0205, PY + .0212), (z - .004, z + .021))] + [block((x + .024 * math.sin(t) - .0012, x + .024 * math.sin(t) + .0012), (PY + .0202, PY + .0208), (z + .024 * math.cos(t) - .0012, z + .024 * math.cos(t) + .0012)) for t in (math.pi * k / 6 for k in range(-5, 6))], BLACK, .06)
+    text(f'Panel_Print_T{i}0', 'Temperatur', u, 20, .0095); text(f'Panel_Print_T{i}1', f'Tank {i + 1}', u, 37, .0095)
+many('Panel_Handles', [pipe([at(u, 240), at(u, 262, .055), at(u, 600, .055), at(u, 622)], .009, 8) for u in (168, 979)], DARK, .3)
+bolts('Panel_Bolts', [(at(u, v), Y) for u, v in ((346, 348), (797, 347), (722, 576), (760, 576), (722, 638), (760, 638), (152, 830), (196, 830), (962, 826), (1006, 826), (12, 24), (1138, 24))], .007, .006, DARK, .1)
+blocks('Panel_Switch', [(sgn(1, (at(700, 0)[0], at(644, 0)[0])), (PY, PY + .022), (at(0, 610)[2], at(0, 596)[2]))], SRED, .1, .002); text('Panel_Print_S0', 'Ein', 672, 578, .0085); text('Panel_Print_S1', 'Notaus', 672, 640, .0085)
+# small print: nobody can read it on the photos, so words are strokes of their length
+text('Panel_Print_W0', 'Achtung!', 372, 172, .0110); text('Panel_Print_W1', 'Achtung!', 778, 166, .0090)
+WORDS = [(194, 314, (13, 10, 14, 38)), (203, 314, (42, 5, 46)), (212, 314, (8, 16, 26, 14, 30)), (221, 314, (11, 18, 40)), (238, 314, (19, 28, 54)), (247, 314, (10, 38)), (256, 314, (11, 36, 22, 38)), (184, 738, (40, 46)), (193, 742, (30, 50)), (241, 720, (36, 20, 48)), (250, 726, (50, 34))]
+printed('Panel_Print_Small', [stroke(u + sum(w[:i]) + 3 * i, u + sum(w[:i + 1]) + 3 * i, v - 1.8, v + 1.8) for v, u, w in WORDS for i in range(len(w))])
+# diagram of the pipes, simplified after 055
+PIPES = [((502, 68), (502, 355)), ((502, 78), (648, 78)), ((510, 78), (510, 130), (595, 130)), ((595, 78), (595, 200)), ((562, 100), (595, 100)), ((595, 108), (622, 108), (622, 262)), ((595, 137), (510, 137), (510, 182)), ((538, 165), (538, 270)), ((502, 184), (562, 184), (562, 285)), ((528, 184), (528, 240)), ((575, 150), (575, 285)), ((585, 184), (585, 285)), ((595, 232), (612, 232), (612, 285)),
+         ((502, 250), (550, 250)), ((562, 285), (585, 285)), ((622, 262), (642, 262), (642, 320), (632, 320)), ((528, 270), (528, 293)), ((506, 293), (550, 293), (550, 343), (506, 343), (506, 293)), ((506, 316), (550, 316)), ((550, 322), (600, 322), (600, 285)), ((612, 302), (632, 302), (632, 332), (612, 332), (612, 302)), ((612, 317), (632, 317)), ((622, 285), (622, 302)), ((502, 350), (560, 350)), ((560, 353), (648, 353)),
+         ((722, 208), (738, 208), (738, 234), (722, 234), (722, 208)), ((722, 221), (738, 221)), ((752, 208), (800, 208)), ((752, 208), (752, 234), (772, 234), (772, 208)), ((752, 221), (790, 221)), ((752, 264), (788, 264), (788, 326), (752, 326), (752, 264)), ((752, 284), (775, 284), (775, 306), (752, 306))]
+printed('Panel_Print_Pipes', [e for q in PIPES for e in line(*q)] + ring(550, 100, 9) + ring(552, 158, 9) + ring(528, 262, 5) + ring(622, 275, 5))
+printed('Panel_Print_Valves', [stroke(u - 3, u + 3, v - 3.5, v + 3.5) for u, v in ((538, 200), (562, 205), (575, 200), (585, 205), (612, 250), (538, 232), (575, 240), (595, 160), (622, 180), (528, 215))])
+# control box with a sloping face, junction box below it
+q = [(.0, 2.345), (.105, 2.355), (.125, 2.425), (.020, 2.540), (0, 2.540)]; BX = (at(568, 0)[0], at(338, 0)[0]); prism('Panel_Box', [(PY + d, z) for d, z in q], 'x', *BX, ALU, .004); FN = V((0, .115, .105)).normalized(); FU = V((0, -.105, .115)).normalized(); FC = V(((BX[0] + BX[1]) / 2, PY + .0725, 2.4825))
+on = lambda a, b, d=0.: tuple(FC - X * a + FU * b + FN * d); mark('Panel_Box_Face', on(0, 0), -X, FU, .216, .142, BLACK, size=.2, lift=.0008)
+KN = [(a, b) for b in (.040, 0, -.040) for a in (-.080, -.048, -.016, .016, .048, .080)]; many('Panel_Box_Knobs', [turned([(.0075, 0), (.0075, .010), (.0055, .012)], on(a, b, .001), FN, 10) for i, (a, b) in enumerate(KN) if i % 5 != 3], DARK, .06); many('Panel_Box_Lamps', [turned([(.0055, 0), (.0055, .004), (.002, .007)], on(a, b, .001), FN, 10) for i, (a, b) in enumerate(KN) if i % 5 == 3], SRED, .06)
+for i, (a, b) in enumerate(KN): mark(f'Panel_Print_K{i}', on(a, b + .0165, .001), -X, FU, .018, .0035, LABEL, size=.06, lift=.0006)
+box('Panel_Junction', (at(520, 0)[0], at(345, 0)[0]), (PY, PY + .055), (2.195, 2.280), ALU, .004); many('Panel_Cables', [pipe(bend([(.170, PY + .06, 2.35), (.170, PY + .06, 2.315), (.120, PY + .03, 2.31), (.120, PY + .03, 2.27)], .02, 4), .012, 8)] + [pipe([(x, PY + .03, 2.20), (x + .01, PY + .04, 2.10), (x + .06 * i, PY - .02, 1.95 - .05 * i), (x + .10 * i, PY - .12, 1.86)], .009, 6) for i, x in enumerate((.09, .12, .15, .18))], BLACK, .4)
 many('Panel_Pipes', [turned([(.045, 0), (.045, .62)], (x, PY - .13, F + .03), Z, 16) for x in (-.33, -.12, .12, .33)] + [turned([(.045, -.55), (.045, .55)], (0, PY - .13, 2.19), X, 16)], GREEN)
 # hoses from panel to both tanks [063, 053]
 for s, y1 in ((-1, RACKS[0][1] - .30), (1, RACKS[1][1] - .30)): many(f'Tank_Hose_{s}', [pipe(bend([(s * .18, PY - .10, 2.60), (s * .18, PY - .10, 3.00), (s * .18, PY - .30, 3.04), (s * .16, y1 + .15, 3.04), (s * .16, y1, 3.0), (s * .16, y1, 2.80)], .12, 5), .032, 12)], BLACK); coupling(f'Tank_Hose_Coupling_{s}', (s * .16, y1, 2.80), Z, .060, BRASS); coupling(f'Tank_Hose_Coupling_P{s}', (s * .18, PY - .10, 2.66), Z, .060, BRASS)

@@ -67,6 +67,7 @@ def area2(uv): a, b = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]; return np.abs(a[
 
 
 ISL, METRES = {}, {}; BOOST = {}; LARGE = {19: .5, 21: .5, 46: .5}      # everybody looks at the wheels, and four of them share one place; walls and floor of the box are large and plain and leave room to everything else
+PRINT, SMALL = 35, .0008      # white lettering: a letter would get two or three pixels and lose its colour. Its pieces, up to this many square metres, share one place on the largest white label
 for s in SHEETS:
     G = [(n, o) for n, o in BASE.items() if geometry(o.data, '_' + s)[3].any()]; bpy.ops.object.select_all(action='DESELECT')
     for n, o in G:
@@ -79,8 +80,17 @@ for s in SHEETS:
         if s == 'Front': down = np.bincount(isl[f], (ar * no[:, 2])[f], cnt) / np.maximum(np.bincount(isl[f], ar[f], cnt), 1e-12); k *= np.where((down < -.7) & (np.bincount(isl[f], ar[f], cnt) > .3), .35, 1)      # underside of the cab
         if s in ('Room', 'Post'): one = np.zeros(cnt, int); one[isl[f]] = swatches(o.data)[f]; k *= [LARGE.get(int(i), 1) for i in one]      # by colour
         lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv)
+    PR, label = {}, (0,)
+    for n, o in G:
+        v, lv, no, f = geometry(o.data, '_' + s); isl, cnt = islands(lv, getuv(o.data, 'UV_Metres'), f); white = f & (swatches(o.data) == PRINT); size = np.bincount(isl[white], area3(v, lv)[white], cnt); PR[n] = white & (size[isl] < SMALL)
+        if size.max() >= SMALL: label = max(label, (float(size.max()), n, np.nonzero(white & (isl == size.argmax()))[0]), key=lambda q: q[0])
+    if len(label) == 1: PR = {}
+    for n, p in PR.items(): h = ~geometry(BASE[n].data, '_' + s)[3] | p; BASE[n].data.polygons.foreach_set('hide', h); say(s, n, 'faces of lettering', int(p.sum()))
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method='CONCAVE', scale=True, margin_method='FRACTION', margin=.0006); bpy.ops.object.mode_set(mode='OBJECT'); fill = 0
+    if PR: q = getuv(BASE[label[1]].data, 'UV_Metres')[label[2]]; big = q[area2(q).argmax()].mean(0)
+    for n, p in PR.items():
+        uv = getuv(BASE[n].data, 'UV_Metres'); q = uv[p]; q = q - q.mean(1, keepdims=True); uv[p] = big + q / max(float(np.abs(q).max()), 1e-9) * 2 / SIZE; setuv(BASE[n].data, 'UV_Metres', uv)
     for n, o in G:
         v, lv, no, f = geometry(o.data, '_' + s); uv = getuv(o.data, 'UV_Metres'); ISL[n, s] = islands(lv, uv, f); a, b = area3(v, lv), area2(uv); fill += b[f].sum(); w = f & VIS[n] & (a > np.median(a[f])); px = float(np.median(np.sqrt(b[w] / a[w])) * SIZE)
         say(s, n, 'pieces', ISL[n, s][1], 'pixels per metre %.0f' % px); METRES.setdefault(s, round(SIZE / px, 1)); o.data.polygons.foreach_set('hide', np.zeros(len(o.data.polygons), bool))

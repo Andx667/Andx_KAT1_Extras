@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'ren
 # photo: size, focal length in pixels, place, heading, pitch, roll. 062 and 063 look straight at the right side
 PHOTOS = {'062': (1280, 960, 1200, 4.91, -3.33, 1.89, math.pi, 0, 0), '063': (1280, 960, 1200, 4.83, -.925, 1.978, math.pi, 0, 0)}
 PHOTOS.update(eval(open(os.path.join(HERE, 'decon_cameras.txt')).read()))
-FREE = {'left': ((-6.5, -5.5, 3.6), (-.2, -2.0, 1.9), 40), 'right': ((6.0, 2.2, 3.6), (.2, -2.0, 1.9), 38), 'panel': ((-3.2, 2.3, 2.9), (-.4, -.6, 2.1), 42), 'panel_right': ((3.0, 2.0, 3.0), (.4, -.6, 2.1), 42), 'top': ((-3.5, -2.0, 7.5), (0, -2.0, 1.9), 36)}
+FREE = {'left': ((-6.5, -5.5, 3.6), (-.2, -2.0, 1.9), 40), 'right': ((6.0, 2.2, 3.6), (.2, -2.0, 1.9), 38), 'panel': ((-3.2, 2.3, 2.9), (-.4, -.6, 2.1), 42), 'panel_right': ((3.0, 2.0, 3.0), (.4, -.6, 2.1), 42), 'panel_front': ((.05, .95, 2.75), (0, -.95, 2.62), 40), 'top': ((-3.5, -2.0, 7.5), (0, -2.0, 1.9), 36)}
 for o in bpy.data.objects:      # boards, posts and rails out of the way, close-up versions instead of plain ones
     if o.name.startswith(('Board_L', 'Board_R0', 'Board_R1', 'Board_Ends', 'Board_Eyes', 'Board_Latches', 'Rail', 'Bench')) or o.type == 'MESH' and bpy.data.objects.get(o.name + '_Fine'): o.hide_render = True
 sc.render.engine = 'BLENDER_WORKBENCH'; s = sc.display.shading; s.light = 'STUDIO'; s.color_type = 'MATERIAL'; s.show_cavity = True; s.show_shadows = True; sc.display.render_aa = '8'; w = bpy.data.worlds.new('w'); sc.world = w; w.color = (.6, .65, .7); s.background_type = 'WORLD'

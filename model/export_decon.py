@@ -24,7 +24,7 @@ C = coll(K + 'Load'); names = list(MESH)
 for k in range(LEVELS): lod(K + 'Load', names, k, C)
 solid(C); save(C)
 # ---- burnt: cloth, rubber, labels and small fittings are gone
-GONE = re.compile(r'Bolts|Coil|C_Hose|Flat_Hose|Strap|Label|Dial|Cables|Tank_Hose|Hooks|Nozzle|Handle|Seam|Knobs|Suction_\d'); burnt = [n for n in names if not GONE.search(n)]; C = coll(K + 'Load_Wreck')
+GONE = re.compile(r'Bolts|Coil|C_Hose|Flat_Hose|Strap|Label|Print|Needle|Dial|Cables|Tank_Hose|Hooks|Nozzle|Handle|Seam|Knobs|Suction_\d'); burnt = [n for n in names if not GONE.search(n)]; C = coll(K + 'Load_Wreck')
 for i in range(1, LEVELS): lod(K + 'Load_Wreck', burnt, i - 1, C, only='Wreck_Burnt', as_=i)
 solid(C); save(C)
 manifest.merge({**MAN, 'lift': {}}, ('lift',)); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'export', 'hep_export.blend'), compress=False); print('EXPORT DONE')

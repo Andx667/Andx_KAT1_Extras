@@ -8,7 +8,7 @@
 
 ## Steps
 1. Tipper: in the game, tips to the rear and to both sides. Next: a look at it on rough ground and with several players
-2. Decontamination truck: in the game as decoration. Next: lettering of the panel, server test
+2. Decontamination truck: in the game as decoration, tested on a server
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
@@ -64,7 +64,9 @@ Soldiers standing on the bed are lifted with it, stay upright and do not slide: 
 
 **Decontamination equipment, estimated:** the left side (011, 034, 026, 036: heights and order from the photos, depth guessed; the cameras of 011 and 034 are up to 30 pixels off). Section of the tanks (1.47 x 1.20 m, from their volume and 039). Height of the walkways. Place of the second pump behind the hose racks, size and place of the water heater, of which only the top shows. Mixer: one of the two, stands at the rear on the left.
 
-**Tested** (31 December 2026, Workbench): fits under the canvas, shows with canvas and side boards down, wreck, driving at 16,780 kg (48 km/h after 11 s, the empty flatbed 55; leans at most 4.7 degrees in bends), no script errors. Not tested: saving, server, trailers behind it.
+**Tested** (31 December 2026, Workbench): fits under the canvas, shows with canvas and side boards down, wreck, driving at 16,780 kg (48 km/h after 11 s, the empty flatbed 55; leans at most 4.7 degrees in bends), no script errors. **On a server with one client:** 425 parts and switches agree, 76 m driven with a coupled MiV 85, canvas, boards and tailgate work. Not tested: saving, several players.
+
+**Control panel:** places from photos 026 and 055, laid flat; both agree to about 5 mm. Legible on them: Temperatur Tank 1, Befüllung, Tank 1, Zu, Auf, Achtung!, Abgang zur, C-Kupplung and the start of Fahrzeug. **Guessed:** Heizung, Fahrzeugpumpe, Mischanlage, zur Pumpe, Ein, Notaus, the switches on the control box. The small print cannot be read and is strokes of the same length, the diagram of the pipes is simplified.
 
 **Left out**, because it lies in one set of photos only: rolled hose, bags, green box, everything on the ground (Andx, for all vehicles).
 
