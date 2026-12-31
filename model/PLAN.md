@@ -1,0 +1,56 @@
+# Andx KAT1 Extras: plan
+
+## Decisions
+- An addon of its own (Andx) that depends on Andx' KAT1 and holds its niche vehicles, such as tipper and decontamination truck
+- Needs KAT1 2.0.0, the version with Andx Core. Before that is merged and released nothing here can be published
+
+## Steps
+1. Tipper: more photos than for any other version, clear moving parts, a use in the game
+2. Decontamination truck: flatbed of the KAT1 with a fixed load, first as a model
+3. Open: 10 t with crane, see Questions
+
+## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
+6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
+
+| | |
+| --- | --- |
+| Length / width / height | 8.07 / 2.50 / 2.88 m |
+| Wheelbase | 3.80 + 1.40 m |
+| Bed inside | 4.20 x 2.30 m |
+| Height of the bed, empty / laden | 1.72 / 1.50 m |
+| Empty / payload / gross | 11.9 / 7.0 / 19.2 t, MLC 20 |
+| Tipping angle to the rear / side | 50 / 50 degrees, with slabs 39 |
+| Winch | Rotzler, 40 m, 6.2 t |
+| Tyres | 14.00 R 20 |
+
+- The rear board can be taken off and stowed at the front board
+- The bed rests on one telescopic cylinder in the middle, with a prop rod beside it (102, 103). Boards are profiled steel and swing at the top or bottom
+- Against the KAT1's 7 t flatbed: other bed and subframe, spare wheel upright behind the cab on the right (020, 090), stowage box across behind the cab (120, 140, 141)
+- **Can come from the KAT1 mod:** cab, engine bay, chassis, wheels, lamps, winch, MG3 on the roof (112, 115), covers
+
+**Ideas for the game:** tipping to the rear and to the sides, only while standing, driver or a player outside; state on the server. Sand or gravel as a visible load, supplies or building material as its value, dumped as a heap. The engineers' building supplies of the game are the obvious link.
+
+**To be found out:** how a load can be tipped (soldiers and loose objects on the bed), centre of mass while the bed is up, colliders of a bed that turns about three axes.
+
+## Decontamination truck 7 t with HEP 70
+"Dekontaminationsausstattung HEP, verlastbar auf LKW 7to gl": equipment for a main decontamination site (HEP, Haupt-Entstrahlungs-, Entseuchungs-, Entwesungs- und Entgiftungsplatz), carried on the 7 t flatbed. In use since the 1980s, also for fire fighting and as water transport; six went to Ukraine in 2022. Its successor TEP 90 stands on an Iveco Trakker, not on a KAT1.
+
+| | |
+| --- | --- |
+| Tanks | 2 x 1,500 l |
+| Pumps | portable pumps TS 4/5, two according to the board in photo 001 |
+| Also | water heater, mixing system, mixer Z4, container of 60 l, hoses |
+| Bed inside | 5.61 x 2.376 m |
+| Gross weight | 16,780 kg |
+
+- **Can come from the KAT1 mod:** the whole truck, the bed with its boards
+- New: tanks, heater, pumps, hoses, racks. All of it stands open once the boards are down (026 to 039 left, 045 to 063 right)
+
+**Ideas for the game:** boards and equipment first. A use: water tank and fire fighting; decontamination only if the game or a mod brings chemical agents, today it has nothing to clean.
+
+## Estimates
+None used yet, nothing is built. The year range and number of the tipper come from one source each, the number of pumps differs between sources.
+
+## Questions
+- 10 t with crane: here or in the KAT1 mod? It is on the project board, no photos collected yet
+- May the tipper carry supplies as sand and gravel, or only show them?

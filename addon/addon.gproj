@@ -1,0 +1,23 @@
+GameProject {
+ ID "Andx_KAT1Extras"
+ GUID "1AAED71A8A4B940C"
+ TITLE "Andx KAT1 Extras"
+ Dependencies {
+  "58D0FB3206B6F859" "59673B087BFF710C" "FF96AC6B3F21D326" "A006DFB3BF480ADF"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 : PC {
+   PlatformHardware PS5
+  }
+ }
+}
