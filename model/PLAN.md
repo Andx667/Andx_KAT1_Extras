@@ -29,7 +29,9 @@
 - Against the KAT1's 7 t flatbed: other bed and subframe, spare wheel upright behind the cab on the right (020, 090), stowage box across behind the cab (120, 140, 141)
 - **Can come from the KAT1 mod:** cab, engine bay, chassis, wheels, lamps, winch, MG3 on the roof (112, 115), covers
 
-**Ideas for the game:** tipping to the rear and to the sides, only while standing, driver or a player outside; state on the server. No load of its own.
+**Controls:** on the dashboard, for the driver (Andx: at the side only if the real one has a panel there). None of the 102 detail photos shows one: the box on the right holds the fire extinguisher (082, 135), beside it are jerrycans, holders and the air dryer (070, 106), on the left the ladder and the silencer (068, 116, 145). No photo shows the dashboard of a tipper, so its switches are a guess.
+
+**In the game:** tipping to the rear and to both sides, only while standing; state on the server. No load of its own.
 
 **To be found out:** what happens to soldiers and loose objects on the bed when it tips, centre of mass while the bed is up, colliders of a bed that turns about three axes.
 
