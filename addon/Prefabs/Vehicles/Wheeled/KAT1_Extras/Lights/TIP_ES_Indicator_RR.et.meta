@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{662F915E52B5FF06}Prefabs/Vehicles/Wheeled/KAT1_Extras/Lights/TIP_ES_Indicator_RR.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

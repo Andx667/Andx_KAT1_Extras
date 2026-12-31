@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AFDA8C91916C0ED7}Prefabs/Vehicles/Wheeled/KAT1_Extras/KAT1_7t_tipper.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

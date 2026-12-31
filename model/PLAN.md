@@ -2,12 +2,14 @@
 
 ## Decisions
 - An addon of its own (Andx) that depends on Andx' KAT1 and holds its niche vehicles, such as tipper and decontamination truck
-- Needs KAT1 2.0.0, the version with Andx Core. Before that is merged and released nothing here can be published
+- Needs KAT1 2.0.0, the version with Andx Core. Before that is released nothing here can be published
+- The tipper carries no load, neither supplies nor sand or gravel: only the bed tips (Andx, 2026-12-31)
+- The 10 t with loading crane (type 464) comes here too, not into the KAT1 mod: in the game a crane is of very limited use (Andx, 2026-12-31)
 
 ## Steps
-1. Tipper: more photos than for any other version, clear moving parts, a use in the game
-2. Decontamination truck: flatbed of the KAT1 with a fixed load, first as a model
-3. Open: 10 t with crane, see Questions
+1. Tipper: in the game, tips to the rear and to both sides. Next: a look at it on rough ground and with several players
+2. Decontamination truck: in the game as decoration, tested on a server
+3. 10 t with loading crane: not begun. First photos and data, then what the crane shall do
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
@@ -28,9 +30,13 @@
 - Against the KAT1's 7 t flatbed: other bed and subframe, spare wheel upright behind the cab on the right (020, 090), stowage box across behind the cab (120, 140, 141)
 - **Can come from the KAT1 mod:** cab, engine bay, chassis, wheels, lamps, winch, MG3 on the roof (112, 115), covers
 
-**Ideas for the game:** tipping to the rear and to the sides, only while standing, driver or a player outside; state on the server. Sand or gravel as a visible load, supplies or building material as its value, dumped as a heap. The engineers' building supplies of the game are the obvious link.
+**Controls:** on the dashboard, for the driver (Andx: at the side only if the real one has a panel there). None of the 102 detail photos shows one: the box on the right holds the fire extinguisher (082, 135), beside it are jerrycans, holders and the air dryer (070, 106), on the left the ladder and the silencer (068, 116, 145). No photo shows the dashboard of a tipper, so its switches are a guess: a small box with three levers and a lamp on the ledge below the grab bar.
 
-**To be found out:** how a load can be tipped (soldiers and loose objects on the bed), centre of mass while the bed is up, colliders of a bed that turns about three axes.
+**In the game:** the driver tips to the rear (50 degrees in 15 s) or to a side (40 degrees in 12 s) with the engine running and the truck standing, stops the bed anywhere and lowers it, also with the engine off. A side board goes down before its side is tipped and closes again if it was shut. The rear board swings out by its own weight. Faster than 3 m/s (11 km/h) the bed comes down by itself. Side boards also open by hand while the bed rests. No load of its own.
+
+Soldiers standing on the bed are lifted with it, stay upright and do not slide: tipped to the rear one ended on the stowage box, tipped to a side one stayed on the bed.
+
+**Tested in the Workbench:** all three directions, stop, lowering, refused without engine, boards that open and close by themselves, colliders that move with the bed, the bed coming down while driving, lamps, plate, wreck. To the right also on a slope of Arland. **On a server with one client:** 408 bones and switches agree, 85 m driven with a coupled MiV 85. **Not tested:** saving and loading, rough ground, several players.
 
 ## Decontamination truck 7 t with HEP 70
 "Dekontaminationsausstattung HEP, verlastbar auf LKW 7to gl": equipment for a main decontamination site (HEP, Haupt-Entstrahlungs-, Entseuchungs-, Entwesungs- und Entgiftungsplatz), carried on the 7 t flatbed. In use since the 1980s, also for fire fighting and as water transport; six went to Ukraine in 2022. Its successor TEP 90 stands on an Iveco Trakker, not on a KAT1.
@@ -46,11 +52,23 @@
 - **Can come from the KAT1 mod:** the whole truck, the bed with its boards
 - New: tanks, heater, pumps, hoses, racks. All of it stands open once the boards are down (026 to 039 left, 045 to 063 right)
 
-**Ideas for the game:** boards and equipment first. A use: water tank and fire fighting; decontamination only if the game or a mod brings chemical agents, today it has nothing to clean.
+**In the game:** the equipment is decoration only, without any function of its own. What it can do is decided later (Andx, 2026-12-31). Canvas, boards and seats are those of the 7 t.
 
 ## Estimates
-None used yet, nothing is built. The year range and number of the tipper come from one source each, the number of pumps differs between sources.
+**Tipper, measured** with the cameras of photos 017, 012, 005 and 006, solved from wheels and cab of the KAT1 (3 to 5 pixels off, about 3 cm): length and height of the bed, boards, their hinges, stowage box, silencer, mudflaps, guard plate over the front board.
 
-## Questions
-- 10 t with crane: here or in the KAT1 mod? It is on the project board, no photos collected yet
-- May the tipper carry supplies as sand and gravel, or only show them?
+**Tipper, estimated:** the frame ends at y -3.66, 0.95 m before that of the 7 t flatbed (from the coupling and the mudflaps). Pivot to the rear at y -3.70, z 1.33 (from 020 and 035, whose cameras are 8 pixels off; the place agrees with 067), pivots to the sides at x 0.86 of the same height. Cylinder at y -1.95 with three moving stages of 0.5 m: their number follows from the 50 degrees, photos show two of them. Parts below the stowage box, position of the prop rod, thickness of sheets. Switch box on the dashboard, times of tipping (the data give none), the board that opens and closes by itself (easier for the player; on the real truck the crew does it), the place of the tactical sign on the right mudflap. Mass 11,900 kg empty, the centre of mass does not move with the bed.
+
+**Differs from the data:** to the sides the bed tips 40 degrees instead of 50. With more its edge would meet tyres and fire extinguisher of the model; `tipper_contacts.py` finds nothing touching up to 50 degrees to the rear and 40 to the sides.
+
+**Decontamination equipment, measured** in 062 and 063, which look straight at the right side, with the middle post of the bed as scale. Both agree to 2 or 3 cm where they overlap: tank racks, hose racks, jerrycans, couplings, panel, stack.
+
+**Decontamination equipment, estimated:** the left side (011, 034, 026, 036: heights and order from the photos, depth guessed; the cameras of 011 and 034 are up to 30 pixels off). Section of the tanks (1.47 x 1.20 m, from their volume and 039). Height of the walkways. Place of the second pump behind the hose racks, size and place of the water heater, of which only the top shows. Mixer: one of the two, stands at the rear on the left.
+
+**Tested** (31 December 2026, Workbench): fits under the canvas, shows with canvas and side boards down, wreck, driving at 16,780 kg (48 km/h after 11 s, the empty flatbed 55; leans at most 4.7 degrees in bends), no script errors. **On a server with one client:** 425 parts and switches agree, 76 m driven with a coupled MiV 85, canvas, boards and tailgate work. Not tested: saving, several players.
+
+**Control panel:** places from photos 026 and 055, laid flat; both agree to about 5 mm. Legible on them: Temperatur Tank 1, Befüllung, Tank 1, Zu, Auf, Achtung!, Abgang zur, C-Kupplung and the start of Fahrzeug. **Guessed:** Heizung, Fahrzeugpumpe, Mischanlage, zur Pumpe, Ein, Notaus, the switches on the control box. The small print cannot be read and is strokes of the same length, the diagram of the pipes is simplified.
+
+**Left out**, because it lies in one set of photos only: rolled hose, bags, green box, everything on the ground (Andx, for all vehicles).
+
+The year range and number of the tipper come from one source each, the number of pumps differs between sources.

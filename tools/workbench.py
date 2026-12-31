@@ -6,7 +6,7 @@
   python tools/workbench.py import           register and build textures, materials, models, animations, prefabs; or only: import .xob .et
   python tools/workbench.py check            before publishing: is every model and texture built; check package: is it all in the package Workbench has made
   python tools/workbench.py reload           compile the scripts again after a change
-  python tools/workbench.py tool <cmd> [arg] call a function of Andx_KAT1ExtrasNetApi.c
+  python tools/workbench.py tool <cmd> [arg] call a function of Andx_KAT1NetApi.c (KAT1 mod)
   python tools/workbench.py core <cmd> [arg] call a function of Andx_CoreNetApi.c in Andx Core
   python tools/workbench.py log              errors and warnings of the newest Workbench log
 """
@@ -60,8 +60,8 @@ def call(func, timeout=600, **params):
     return code, json.loads(payload) if payload.strip() else {}
 
 
-def tool(cmd, arg="", timeout=600, api="Andx_KAT1ExtrasTool"):
-    """Call a function of addon/Scripts/WorkbenchGame/Andx_KAT1Extras/Andx_KAT1ExtrasNetApi.c inside Workbench. api="Andx_CoreTool": one of Andx_CoreNetApi.c in Andx Core"""
+def tool(cmd, arg="", timeout=600, api="Andx_KAT1Tool"):
+    """Call a function of the test tool inside Workbench. It is that of the KAT1 mod (Andx_KAT1NetApi.c), which is always loaded with this addon. api="Andx_CoreTool": one of Andx_CoreNetApi.c in Andx Core"""
     code, r = call(api, timeout, Cmd=cmd, Arg=arg)
     return r.get("Result", code) if code == "Ok" else f"{code}: {r}"
 

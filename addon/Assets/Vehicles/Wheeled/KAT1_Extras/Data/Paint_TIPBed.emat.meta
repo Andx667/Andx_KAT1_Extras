@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5AFF2B16F149967C}Assets/Vehicles/Wheeled/KAT1_Extras/Data/Paint_TIPBed.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

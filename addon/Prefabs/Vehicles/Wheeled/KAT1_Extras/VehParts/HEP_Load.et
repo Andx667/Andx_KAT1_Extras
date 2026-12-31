@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "5E756F9099B1281F"
+ components {
+  MeshObject "{C9C46B27A820B61C}" {
+   Object "{E19E1CA99885809B}Assets/Vehicles/Wheeled/KAT1_Extras/HEP_Load.xob"
+  }
+  Hierarchy "{53319A885E8EA6D8}" {
+  }
+  RigidBody "{DDEB9B135FB2252D}" {
+   ModelGeometry 1
+   Static 0
+  }
+  Andx_CorePartComponent "{77CEB6C590DCD871}" {
+   m_sWreckModel "{6A343BBC5175C71F}Assets/Vehicles/Wheeled/KAT1_Extras/HEP_Load_Wreck.xob"
+  }
+ }
+}
