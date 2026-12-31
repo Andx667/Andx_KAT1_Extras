@@ -8,7 +8,7 @@
 
 ## Steps
 1. Tipper: the model stands (`model/tipper.py`). Next: export with bones, colliders and detail levels, surfaces, addon, tests in the game
-2. Decontamination truck: flatbed of the KAT1 with a fixed load, first as a model
+2. Decontamination truck: the model of the equipment stands (`model/decon.py`). Next: export as one load for the bed of the KAT1's 7 t, surfaces, lettering of the panel, addon, tests in the game
 
 ## Tipper 7 t ("Lkw 7t mil gl Kipper", type 453)
 6x6 with winch and a three-way tipping bed by Meiller, 1977 to 1985, 693 built. Trucks of the engineers for sand, gravel and earth, also for up to two pontoons.
@@ -55,5 +55,11 @@
 **Tipper, estimated:** the frame ends at y -3.66, 0.95 m before that of the 7 t flatbed (from the coupling and the mudflaps). Pivot to the rear at y -3.70, z 1.33 (from 020 and 035, whose cameras are 8 pixels off; the place agrees with 067), pivots to the sides at x 0.86 of the same height. Cylinder at y -1.95 with three moving stages of 0.5 m: their number follows from the 50 degrees, photos show two of them. Parts below the stowage box, position of the prop rod, thickness of sheets.
 
 **Differs from the data:** to the sides the bed tips 40 degrees instead of 50. With more its edge would meet tyres and fire extinguisher of the model; `tipper_contacts.py` finds nothing touching up to 50 degrees to the rear and 40 to the sides.
+
+**Decontamination equipment, measured** in 062 and 063, which look straight at the right side, with the middle post of the bed as scale. Both agree to 2 or 3 cm where they overlap: tank racks, hose racks, jerrycans, couplings, panel, stack.
+
+**Decontamination equipment, estimated:** the left side (011, 034, 026, 036: heights and order from the photos, depth guessed; the cameras of 011 and 034 are up to 30 pixels off). Section of the tanks (1.47 x 1.20 m, from their volume and 039). Height of the walkways. Place of the second pump behind the hose racks, size and place of the water heater, of which only the top shows. Mixer: one of the two, stands at the rear on the left.
+
+**Left out**, because it lies in one set of photos only: rolled hose, bags, green box, everything on the ground (Andx, for all vehicles).
 
 The year range and number of the tipper come from one source each, the number of pumps differs between sources.
