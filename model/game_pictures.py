@@ -1,0 +1,116 @@
+"""Take the pictures of the running game: previews for the Game Master, pictures for guide and Workshop page.
+Before: Workbench with this addon, no other one, a World Editor window as wide as possible, world worlds/GameMaster/GM_Arland.ent, tool play.
+Run: python model/game_pictures.py [previews] [decon]      without names: all. After previews: tools/build_addon.py and import .edds"""
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import workbench as wb
+
+FOLDER = "Prefabs/Vehicles/Wheeled/KAT1_Extras/"
+X, Z, YAW = 2960, 1640, 200
+DOCS = wb.ROOT.parent / "docs/images"
+
+
+def t(cmd, arg="", wait=0.0):
+    r = wb.tool(cmd, arg, 60)
+    time.sleep(wait)
+    return r
+
+
+def spawn(prefab, x, z):
+    for _ in range(30):      # right after "tool play" the world is still loading
+        r = t("spawn", f"{prefab} {x:.3f} {z:.3f} {YAW} keep", 0.5)
+        if "spawned" in r:
+            return
+        time.sleep(1)
+    sys.exit(f"{prefab}: {r}")
+
+
+def grab(name):
+    file = wb.PROFILE / "profile" / f"ex_{name}.png"
+    file.unlink(missing_ok=True)
+    t("shot", file.stem)
+    size, end = -1, time.time() + 30
+    while time.time() < end:
+        time.sleep(0.5)
+        now = file.stat().st_size if file.exists() else -1
+        if now > 0 and now == size:
+            break
+        size = now
+    return Image.open(file).convert("RGB")
+
+
+def cut(a, w, h):
+    k = min(a.width / w, a.height / h)
+    x, y = int((a.width - w * k) / 2), int((a.height - h * k) / 2)
+    return a.crop((x, y, x + int(w * k), y + int(h * k))).resize((w, h), Image.LANCZOS)
+
+
+def shot(name, cam, w, h):
+    """cam: x y z  tx ty tz  height of the picture in degrees; cut to w x h from the middle, the same in a window of any shape"""
+    *place, angle = cam.split()
+    a = grab(name)
+    part = min(1, a.width * h / (w * a.height))
+    angle = math.degrees(2 * math.atan(math.tan(math.radians(float(angle) / 2)) / part))
+    for wait in (3, 0.3):      # the first picture still shows coarse models
+        t("cam", " ".join(place) + f" {angle:.2f}", wait); a = grab(name)
+    return cut(a, w, h)
+
+
+def save(a, path, w, h):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cut(a, w, h).save(path, quality=88, optimize=True, progressive=True)
+
+
+def guide(name, cam, number=None):
+    """Guide 1400 x 875; with a number also for the Workshop page"""
+    save(shot(name, cam, 1400, 875), DOCS / f"{name}.jpg", 1400, 875)
+    if number:
+        save(shot(name, cam, 1920, 1080), SHOP / f"{number}_{name.replace('-', '_')}.jpg", 1920, 1080)
+
+
+LOOK = "4.6 2.2 5.6 0 .95 .5 32"
+
+
+def truck(name):
+    t("clear", "", 0.5); spawn(f"{FOLDER}{name}.et", X, Z)
+    t("time", "14"); t("weather", "Clear"); t("gm", "Trailer", 6); t("rest", "park", 2)
+
+
+def act(pattern):
+    """every action whose name fits and that can be done now"""
+    for line in [x for x in t("actions").splitlines() if re.search(pattern, x) and "allowed true" in x]:
+        t("act", line.split()[0], 0.4)
+    time.sleep(3)
+
+
+def decon_open():
+    truck("KAT1_7t_decon"); t("user", "0.9 0 -6", 1); act("'Take down canvas"); act("'Open side board"); t("user", "-14 0 -25", 4)
+
+
+def previews():
+    folder = wb.ROOT / "UI/Textures/EditorPreviews/KAT1_Extras"; folder.mkdir(parents=True, exist_ok=True)
+    decon_open()
+    shot("KAT1_7t_decon", "8.6 3.6 6.6 0 1.45 -0.55 40", 800, 600).save(folder / "KAT1_7t_decon.tif", compression="tiff_lzw")
+
+
+def decon():
+    DOCS.mkdir(parents=True, exist_ok=True)
+    decon_open()
+    for n, c in (("decon-right", "6.4 2.9 -5.2 0 1.8 -1.9 48"), ("decon-left", "-6.4 2.9 -5.2 0 1.8 -1.9 48")):
+        shot(n, c, 1600, 1000).save(DOCS / f"{n}.jpg", quality=88)
+    truck("KAT1_7t_decon")
+    shot("decon", "9.4 3.2 8.4 0 1.4 -0.4 38", 1600, 1000).save(DOCS / "decon.jpg", quality=88)
+
+
+ALL = (previews, decon)
+if __name__ == "__main__":
+    for f in ALL:
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
+            f()

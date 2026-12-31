@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{D8854424E1D9CA2E}Assets/Vehicles/Wheeled/KAT1_Extras/Data/KAT1Extras_HEP_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "KAT1Extras_HEP_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

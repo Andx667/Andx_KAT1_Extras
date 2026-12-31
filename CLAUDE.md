@@ -21,7 +21,7 @@ Arma Reforger mod: rare versions of the KAT1, on the chassis and cab of Andx' KA
 7. Red Crystal on every public picture, never the red cross. No company logos: leave out the lettering of MAN, Meiller and Kärcher.
 
 ## State
-Base (project file, remote control for Workbench on port 5800, plan, sources) and the models of tipper and decontamination equipment. Export, addon, guide and Workshop texts follow, after the pattern of `../Andx_Trailers`.
+Base (project file, remote control for Workbench on port 5800, plan, sources) and the models of tipper and decontamination equipment. The decontamination truck is in the addon, the tipper follows, then guide and Workshop texts after the pattern of `../Andx_Trailers`.
 
 ## Build
 1. `blender -b --factory-startup -P model/tipper.py`: the tipper, `tipper.blend`. Takes chassis and cab from `../kat1_dev/model/kat1_7t.blend`, which has to be built there first
@@ -31,6 +31,7 @@ Base (project file, remote control for Workbench on port 5800, plan, sources) an
 5. `blender -b --factory-startup model/decon.blend -P model/export_decon.py`: detail levels, colliders, burnt model, `export/hep_export.blend`
 6. `blender -b --factory-startup model/export/hep_export.blend -P model/bake_surface.py -- hep`: always after 5, close Workbench first
 7. `python model/make_surfaces.py [Green] [HEP] [Wreck]`: textures, needs numpy and Pillow; `HEP` after 6
+8. `python tools/build_addon.py`, then `python tools/workbench.py start`, `import`, `check`. The test tool is that of the KAT1 mod. `python model/game_pictures.py [previews] [decon]` takes the pictures
 
 **Decontamination truck:** the truck is the 7 t of the KAT1 mod without a change, so the equipment is a load of its own on its bed. It has to stay clear of canvas, posts, boards and tailgate.
 
