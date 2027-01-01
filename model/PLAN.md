@@ -71,9 +71,7 @@ Soldiers standing on the bed are lifted with it, stay upright and do not slide: 
 
 **Tested** (1 January 2027, Workbench): spawns folded, supplies in eight stacks clear of the crane, side boards, wreck, driving at 15,400 kg, no script errors. **On a server with one client:** 472 parts and switches agree, 70 m driven with a coupled MiV 85, side boards and tailgate work. Not tested: saving, several players.
 
-**Open from the server test**, six runs of the crane truck against five of the plain 10 t:
-- The trailer's eye is 12 mm off on the client half of the time, behind the plain 10 t 5 to 7. The worst jump was 51 to 313 mm, once above the limit of 300, against 17 to 152 mm. Cause unknown
-- After driving, the exhaust smoke is often there on the client and not on the server, with the plain 10 t as well: it belongs to the KAT1 mod and is only something to see
+**Trailer behind it:** jumps of up to 35 cm after the driver got out came from Andx Core, with the plain 10 t as well, and are fixed there (branch `trailer-handover`, at most 5 cm now). Short ones while driving come from the engine, see `../Andx_Core/CLAUDE.md`. On the client the coupling was 12 mm off half of the time, behind the plain 10 t 5 to 8 mm; in the one run with the fix 4 mm.
 
 **Controls later** (Andx wants a working crane to stay an easy option): `model/crane_pose.py` holds every joint with parent, axis, limits and folded value; pictures, contact check and export use it. In the game every part hangs on a bone turned with the part, so each joint is one movement about or along one axis: `v_slew` turns about z, `v_boom` and `v_seat` about x, `v_ext_1` and `v_ext_2` slide along y, `v_leg_l` and `v_leg_r` along z. The export compares bones and `pose()`. Limits from the folded crane stand in the manifest under `crane`. Still to do then: a component with the state on the server, cylinder (`v_barrel`, `v_rod`) and ropes (`v_rope`, `v_fall`, `v_hook`, stretched) set by the same sums as in `pose()`, colliders that move (the slot merges them with the truck now), actions or a seat.
 
