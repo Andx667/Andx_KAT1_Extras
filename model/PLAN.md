@@ -2,7 +2,7 @@
 
 ## Decisions
 - An addon of its own (Andx) that depends on Andx' KAT1 and holds its niche vehicles, such as tipper and decontamination truck
-- Needs KAT1 2.0.0, the version with Andx Core. Before that is released nothing here can be published
+- Needs KAT1 2.0.0, the version with Andx Core. It has to be on the Workshop before this addon
 - The tipper carries no load, neither supplies nor sand or gravel: only the bed tips (Andx, 2026-12-31)
 - The 10 t with loading crane (type 464) comes here too, not into the KAT1 mod: in the game a crane is of very limited use (Andx, 2026-12-31)
 
