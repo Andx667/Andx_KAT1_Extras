@@ -16,10 +16,6 @@ All are in Flecktarn with three seats in the cab. Tipper and decontamination tru
 
 Find **Andx KAT1 Extras** in the Workshop of the game. It needs **Andx' KAT1** from version 2.0.0, the **Bundeswehr Mod** (about 4 GB) and the small **Andx Core**; the game downloads them with it.
 
-!!! note "Not released yet"
-
-    The mod is in development. These steps work once it is on the Workshop.
-
 ## Game Masters and mission makers
 
 - **Game Master:** all trucks are in the vehicle list of the Bundeswehr.

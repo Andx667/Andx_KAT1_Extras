@@ -21,7 +21,14 @@ Arma Reforger mod: rare versions of the KAT1, on the chassis and cab of Andx' KA
 7. Red Crystal on every public picture, never the red cross. No company logos: leave out the lettering of MAN, Meiller, Kärcher and Atlas.
 
 ## State
-Base (project file, remote control for Workbench on port 5800, plan, sources), tipper, decontamination truck and crane truck in the addon. Guide (`docs/`, `zensical.toml`) and Workshop texts are written, nothing is released.
+Base (project file, remote control for Workbench on port 5800, plan, sources), tipper, decontamination truck and crane truck in the addon. Guide (`docs/`, `zensical.toml`) and Workshop texts are written. Version and changes: `workshop/changelog.txt`.
+
+## Release
+GitHub first, then the same commit on the Workshop under the same number. Only when asked.
+1. Changes at the top of `workshop/changelog.txt`, merge into `main`. `validate` the scripts for every platform (`validate PC`, `XBOX`, `PS4`, `PS5`), server test with every vehicle.
+2. GitHub release: tag `v1.2.3`, title `1.2.3`, text from the changelog.
+3. Check out the tag. The KAT1 it is built with has to be the version on the Workshop: point `ANDX_KAT1` to a folder with that release if `../kat1_dev` is on something else. `start`, `import`, `check`. Go on only if it says `ready to publish`: git holds no built models and textures, and Workbench publishes an empty mod without a warning.
+4. KAT1 2.0.0 or newer has to be on the Workshop. Publish with the texts from `workshop/`, then `check package`, and compare version and size on the Workshop page.
 
 ## Build
 1. `blender -b --factory-startup -P model/tipper.py`: the tipper, `tipper.blend`. Takes chassis and cab from `../kat1_dev/model/kat1_7t.blend`, which has to be built there first
